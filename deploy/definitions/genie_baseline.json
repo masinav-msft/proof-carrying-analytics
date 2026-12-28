@@ -1,0 +1,44 @@
+{
+  "version": 2,
+  "config": {
+    "sample_questions": [
+      {
+        "id": "5513884146b3432aa392e86ca16c7556",
+        "question": [
+          "What was the customer churn rate in the Western region during Q3 2026, and why did it increase compared with Q2 2026?"
+        ]
+      }
+    ]
+  },
+  "data_sources": {
+    "tables": [
+      {
+        "identifier": "<catalog>.pca_lab.customer_region_history"
+      },
+      {
+        "identifier": "<catalog>.pca_lab.dim_customer"
+      },
+      {
+        "identifier": "<catalog>.pca_lab.dim_quarter"
+      },
+      {
+        "identifier": "<catalog>.pca_lab.dim_region_alias"
+      },
+      {
+        "identifier": "<catalog>.pca_lab.fact_churn"
+      },
+      {
+        "identifier": "<catalog>.pca_lab.fact_customer_complaints"
+      },
+      {
+        "identifier": "<catalog>.pca_lab.fact_network_incidents"
+      },
+      {
+        "identifier": "<catalog>.pca_lab.fact_promotion_expirations"
+      },
+      {
+        "identifier": "<catalog>.pca_lab.fact_subscriptions"
+      }
+    ]
+  }
+}

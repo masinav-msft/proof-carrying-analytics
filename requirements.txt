@@ -1,0 +1,15 @@
+azure-identity
+requests
+pyodbc
+pandas
+numpy
+pyarrow
+pydantic>=2
+pyyaml
+cryptography
+matplotlib
+pytest
+hypothesis
+duckdb
+playwright            # only to redraw the diagrams
+azure-keyvault-keys   # only for KeyVaultSigner

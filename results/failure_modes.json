@@ -1,0 +1,190 @@
+[
+ {
+  "id": "00",
+  "name": "Clean control",
+  "mode": "live",
+  "change": "none",
+  "expected": "VERIFIED",
+  "actual": "VERIFIED",
+  "reasons": [],
+  "detected": true
+ },
+ {
+  "id": "01",
+  "name": "Wrong denominator",
+  "mode": "live",
+  "change": "closing population 96,552 instead of opening cohort",
+  "expected": "INCONSISTENT",
+  "actual": "INCONSISTENT",
+  "reasons": [
+   "databricks_sql: eligible customers 96,552 vs reference 100,000 (difference -3,448).",
+   "Engines agree but share one lineage, so agreement is not independent confirmation."
+  ],
+  "detected": true,
+  "observed_percent": 4.35
+ },
+ {
+  "id": "02",
+  "name": "Duplicate events",
+  "mode": "live",
+  "change": "count(*) over the event stream = 4,619",
+  "expected": "INCONSISTENT",
+  "actual": "INCONSISTENT",
+  "reasons": [
+   "databricks_sql: churned customers 4,619 vs reference 4,200 (difference +419).",
+   "Engines agree but share one lineage, so agreement is not independent confirmation."
+  ],
+  "detected": true,
+  "observed_percent": 4.619
+ },
+ {
+  "id": "03",
+  "name": "Stale Power BI model",
+  "mode": "live",
+  "change": "model bound to a frozen 2026-Q3-R0 copy",
+  "expected": "INCONSISTENT",
+  "actual": "INCONSISTENT",
+  "reasons": [
+   "power_bi_dax read release 2026-Q3-R0; the approved release is 2026-Q3-R1.",
+   "power_bi_dax: churned customers 4,100 vs reference 4,200 (difference -100).",
+   "Engines disagree: databricks_sql 4,200/100,000; power_bi_dax 4,100/100,000."
+  ],
+  "detected": true,
+  "observed_percent": 4.1
+ },
+ {
+  "id": "04",
+  "name": "Different permissions",
+  "mode": "live",
+  "change": "same SQL run by two identities",
+  "expected": "INCONSISTENT",
+  "actual": "INCONSISTENT",
+  "reasons": [
+   "west_only identity: eligible customers 100,000 vs reference 318,830 (difference -218,830).",
+   "west_only identity: churned customers 4,200 vs reference 12,250 (difference -8,050).",
+   "Engines disagree: multi_region identity 12,250/318,830; west_only identity 4,200/100,000."
+  ],
+  "detected": true
+ },
+ {
+  "id": "05",
+  "name": "Wrong quarter",
+  "mode": "live",
+  "change": "agent used fiscal Q3 (January to March 2026)",
+  "expected": "INCONSISTENT",
+  "actual": "INCONSISTENT",
+  "reasons": [
+   "databricks_sql used 2026-Q1, but the question resolves to 2026-Q3.",
+   "databricks_sql: eligible customers 98,650 vs reference 100,000 (difference -1,350).",
+   "databricks_sql: churned customers 3,652 vs reference 4,200 (difference -548)."
+  ],
+  "detected": true,
+  "observed_percent": 3.702
+ },
+ {
+  "id": "06",
+  "name": "Metric change",
+  "mode": "record",
+  "change": "request cites unapproved version 1.1",
+  "expected": "INCONSISTENT",
+  "actual": "INCONSISTENT",
+  "reasons": [
+   "Definition CUSTOMER_CHURN_RATE v1.1 is not the approved contract CUSTOMER_CHURN_RATE v1.0."
+  ],
+  "detected": true
+ },
+ {
+  "id": "07",
+  "name": "Incorrect percentage",
+  "mode": "record",
+  "change": "text and rate say 4.60%, counts say 4.20%",
+  "expected": "INCONSISTENT",
+  "actual": "INCONSISTENT",
+  "reasons": [
+   "databricks_sql reported 0.046 but 4200/100000 does not equal it.",
+   "Engines agree but share one lineage, so agreement is not independent confirmation.",
+   "unsupported text: ['4.60%']"
+  ],
+  "detected": true
+ },
+ {
+  "id": "08",
+  "name": "Late arrival",
+  "mode": "live",
+  "change": "R0 replayed with Delta time travel gives 4,100; R1 gives 4,200",
+  "expected": "R0 rejected as current; revision linked",
+  "actual": "INCONSISTENT",
+  "reasons": [
+   "databricks_sql read release 2026-Q3-R0; the approved release is 2026-Q3-R1.",
+   "databricks_sql: churned customers 4,100 vs reference 4,200 (difference -100).",
+   "Engines agree but share one lineage, so agreement is not independent confirmation."
+  ],
+  "detected": true
+ },
+ {
+  "id": "09",
+  "name": "Unsupported cause",
+  "mode": "record",
+  "change": "causal sentence added to a correct answer",
+  "expected": "PARTIALLY VERIFIED, sentence removed",
+  "actual": "PARTIALLY VERIFIED",
+  "reasons": [
+   "removed: ['The increase was caused by 18% more network incidents.']"
+  ],
+  "detected": true
+ },
+ {
+  "id": "10",
+  "name": "Altered evidence",
+  "mode": "record",
+  "change": "churned changed from 4,200 to 3,900 after signing",
+  "expected": "signature rejected",
+  "actual": "REJECTED",
+  "reasons": [
+   "original record validates: True"
+  ],
+  "detected": true
+ },
+ {
+  "id": "11",
+  "name": "Expired snapshot",
+  "mode": "live",
+  "change": "replay asks for a Delta version that is not available",
+  "expected": "NOT REPRODUCIBLE",
+  "actual": "NOT REPRODUCIBLE",
+  "reasons": [
+   "databricks_sql: [DELTA_VERSION_NOT_FOUND] Cannot time travel Delta table to version 9999. Available versions: [0, 1]."
+  ],
+  "detected": true
+ },
+ {
+  "id": "12",
+  "name": "Shared logic error",
+  "mode": "live",
+  "change": "SQL and DAX both skip the opening-cohort rule and agree on 4,500",
+  "expected": "INCONSISTENT",
+  "actual": "INCONSISTENT",
+  "reasons": [
+   "databricks_sql: churned customers 4,500 vs reference 4,200 (difference +300).",
+   "power_bi_dax: churned customers 4,500 vs reference 4,200 (difference +300)."
+  ],
+  "detected": true,
+  "observed_percent": 4.5,
+  "without_reference": "VERIFIED"
+ },
+ {
+  "id": "13",
+  "name": "Right rate, wrong customers",
+  "mode": "live",
+  "change": "region taken at the churn event: 4,200 churners, 40 of them wrong",
+  "expected": "INCONSISTENT",
+  "actual": "INCONSISTENT",
+  "reasons": [
+   "databricks_sql: churned customers 4,200 vs reference 4,200 (same count, different customers).",
+   "Engines agree but share one lineage, so agreement is not independent confirmation."
+  ],
+  "detected": true,
+  "observed_percent": 4.2,
+  "counts_only_check": "VERIFIED"
+ }
+]

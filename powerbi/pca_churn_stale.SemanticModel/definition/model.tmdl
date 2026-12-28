@@ -1,0 +1,11 @@
+/// Governed measures over the superseded release R0. Used only to test staleness detection.
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+
+ref table 'Cohort'
+ref table 'Region'
+ref table 'Plan'
+ref table 'Signal Evidence'
+ref table 'Calendar Quarter'

@@ -1,0 +1,29 @@
+# Shared semantic contract. Every engine implements this text; no engine owns it.
+id: CUSTOMER_CHURN_RATE
+version: "1.0"
+status: approved
+owner: customer-analytics            # business owner role
+reviewer: independent-metrics-review # approves the reference calculation, not the SQL or DAX
+description: Share of customers active at quarter start who lose all subscriptions during the quarter.
+population:
+  grain: customer_id
+  rule: At least one subscription with start_ts < quarter_start and (end_ts is null or end_ts >= quarter_start).
+region:
+  rule: Region in force at quarter start.
+  aliases: {West: [west, western, western region, west region], East: [east, eastern, eastern region, east region], Central: [central, midwest, central region], South: [south, southern, southern region, south region]}
+churn_event:
+  rule: First instant in the quarter after which the customer holds no active subscription. Count once, even after reactivation.
+  not_churn: [cancelling one of several lines, renewal where one line ends and another starts at the same instant, customers who joined after quarter start]
+time:
+  calendar: UTC calendar quarter
+  interval: "[quarter_start, next_quarter_start)"
+rate:
+  formula: distinct churned eligible customers / distinct eligible customers
+  empty_denominator: undefined
+precision: {counts: exact, unrounded_rate: 1.0e-9, display_tolerance_pp: 0.01}
+scope: [release_id, policy_ref, authorized_regions]
+implementations:
+  databricks_sql: {object: pca_gov.churn_metrics, lineage: governed_snapshot}
+  power_bi_dax: {object: "pca_churn_governed[Customer Churn Rate]", lineage: governed_snapshot}
+  fabric_tsql: {object: sql/fabric/churn_independent.sql, lineage: raw_gaps_and_islands}
+  reference: {object: src/pca/reference.py, lineage: python_event_sweep}

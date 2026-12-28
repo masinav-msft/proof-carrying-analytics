@@ -1,0 +1,17 @@
+[
+ {"case": "active whole quarter", "subs": [["2026-01-10", null]], "eligible": true, "churned": false},
+ {"case": "simple churn", "subs": [["2026-01-10", "2026-08-15"]], "eligible": true, "churned": true},
+ {"case": "joined mid-quarter then left", "subs": [["2026-07-10", "2026-09-01"]], "eligible": false, "churned": false},
+ {"case": "cancels one of two lines", "subs": [["2026-01-10", null], ["2026-02-01", "2026-08-01"]], "eligible": true, "churned": false},
+ {"case": "loses both lines on different days", "subs": [["2026-01-10", "2026-08-01"], ["2026-02-01", "2026-09-01"]], "eligible": true, "churned": true},
+ {"case": "both lines start together, add-on cancelled", "subs": [["2026-01-10", null], ["2026-01-10", "2026-08-01"]], "eligible": true, "churned": false},
+ {"case": "renewal at the same instant", "subs": [["2026-01-10", "2026-08-01"], ["2026-08-01", null]], "eligible": true, "churned": false},
+ {"case": "churn then reactivation", "subs": [["2026-01-10", "2026-08-01"], ["2026-08-20", null]], "eligible": true, "churned": true},
+ {"case": "churn, return, churn again", "subs": [["2026-01-10", "2026-08-01"], ["2026-08-10", "2026-09-10"]], "eligible": true, "churned": true},
+ {"case": "ends exactly at quarter start", "subs": [["2026-01-10", "2026-07-01"]], "eligible": true, "churned": true},
+ {"case": "ends exactly at next quarter start", "subs": [["2026-01-10", "2026-10-01"]], "eligible": true, "churned": false},
+ {"case": "starts exactly at quarter start", "subs": [["2026-07-01", null]], "eligible": false, "churned": false},
+ {"case": "left before the quarter", "subs": [["2026-01-10", "2026-06-30"]], "eligible": false, "churned": false},
+ {"case": "gap spans quarter start", "subs": [["2026-01-10", "2026-06-15"], ["2026-07-05", null]], "eligible": false, "churned": false},
+ {"case": "no subscription at all", "subs": [], "eligible": false, "churned": false}
+]

@@ -1,0 +1,28 @@
+
+table 'Calendar Quarter'
+
+
+	/// UTC calendar quarter, for example 2026-Q3
+	column Quarter
+		dataType: string
+		summarizeBy: none
+		sourceColumn: quarter_id
+
+
+	column 'Quarter Start'
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: quarter_start_utc
+
+
+	column 'Next Quarter Start'
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: next_quarter_start_utc
+
+	partition 'Calendar Quarter' = entity
+		mode: directLake
+		source
+			entityName: dim_quarter
+			schemaName: pca_lab
+			expressionSource: 'DirectLake - UC mirror'

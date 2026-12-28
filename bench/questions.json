@@ -1,0 +1,702 @@
+[
+ {
+  "id": "Q001",
+  "type": "rate",
+  "q": "What was the customer churn rate in the West region in calendar Q4 2024?",
+  "expected": 3.7891304347826087,
+  "tol": 0.01
+ },
+ {
+  "id": "Q002",
+  "type": "rate",
+  "q": "What was the customer churn rate in the Western region in calendar Q1 2025?",
+  "expected": 3.8754955534126214,
+  "tol": 0.01
+ },
+ {
+  "id": "Q003",
+  "type": "change",
+  "q": "By how many percentage points did West customer churn change from calendar Q4 2024 to Q1 2025?",
+  "expected": 0.08636511863001273,
+  "tol": 0.01
+ },
+ {
+  "id": "Q004",
+  "type": "rate",
+  "q": "What was the customer churn rate in the West region in calendar Q2 2025?",
+  "expected": 3.6129304880625392,
+  "tol": 0.01
+ },
+ {
+  "id": "Q005",
+  "type": "change",
+  "q": "By how many percentage points did West customer churn change from calendar Q1 2025 to Q2 2025?",
+  "expected": -0.26256506535008217,
+  "tol": 0.01
+ },
+ {
+  "id": "Q006",
+  "type": "rate",
+  "q": "What was the customer churn rate in the Western region in calendar Q3 2025?",
+  "expected": 3.746223564954683,
+  "tol": 0.01
+ },
+ {
+  "id": "Q007",
+  "type": "change",
+  "q": "By how many percentage points did West customer churn change from calendar Q2 2025 to Q3 2025?",
+  "expected": 0.13329307689214387,
+  "tol": 0.01
+ },
+ {
+  "id": "Q008",
+  "type": "count",
+  "q": "How many customers who were active in the Western region at the start of calendar Q3 2025 lost all their subscriptions during that quarter?",
+  "expected": 3596,
+  "tol": 0
+ },
+ {
+  "id": "Q009",
+  "type": "rate",
+  "q": "What was the customer churn rate in the West region in calendar Q4 2025?",
+  "expected": 3.631319358816276,
+  "tol": 0.01
+ },
+ {
+  "id": "Q010",
+  "type": "change",
+  "q": "By how many percentage points did West customer churn change from calendar Q3 2025 to Q4 2025?",
+  "expected": -0.1149042061384069,
+  "tol": 0.01
+ },
+ {
+  "id": "Q011",
+  "type": "count",
+  "q": "How many customers who were active in the Western region at the start of calendar Q4 2025 lost all their subscriptions during that quarter?",
+  "expected": 3534,
+  "tol": 0
+ },
+ {
+  "id": "Q012",
+  "type": "rate",
+  "q": "What was the customer churn rate in the Western region in calendar Q1 2026?",
+  "expected": 3.7019766852508873,
+  "tol": 0.01
+ },
+ {
+  "id": "Q013",
+  "type": "change",
+  "q": "By how many percentage points did West customer churn change from calendar Q4 2025 to Q1 2026?",
+  "expected": 0.07065732643461109,
+  "tol": 0.01
+ },
+ {
+  "id": "Q014",
+  "type": "count",
+  "q": "How many customers who were active in the Western region at the start of calendar Q1 2026 lost all their subscriptions during that quarter?",
+  "expected": 3652,
+  "tol": 0
+ },
+ {
+  "id": "Q015",
+  "type": "rate",
+  "q": "What was the customer churn rate in the West region in calendar Q2 2026?",
+  "expected": 3.8,
+  "tol": 0.01
+ },
+ {
+  "id": "Q016",
+  "type": "change",
+  "q": "By how many percentage points did West customer churn change from calendar Q1 2026 to Q2 2026?",
+  "expected": 0.09802331474911252,
+  "tol": 0.01
+ },
+ {
+  "id": "Q017",
+  "type": "count",
+  "q": "How many customers who were active in the Western region at the start of calendar Q2 2026 lost all their subscriptions during that quarter?",
+  "expected": 3800,
+  "tol": 0
+ },
+ {
+  "id": "Q018",
+  "type": "rate",
+  "q": "What was the customer churn rate in the Western region in calendar Q3 2026?",
+  "expected": 4.2,
+  "tol": 0.01
+ },
+ {
+  "id": "Q019",
+  "type": "change",
+  "q": "By how many percentage points did West customer churn change from calendar Q2 2026 to Q3 2026?",
+  "expected": 0.40000000000000036,
+  "tol": 0.01
+ },
+ {
+  "id": "Q020",
+  "type": "count",
+  "q": "How many customers who were active in the Western region at the start of calendar Q3 2026 lost all their subscriptions during that quarter?",
+  "expected": 4200,
+  "tol": 0
+ },
+ {
+  "id": "Q021",
+  "type": "rate",
+  "q": "What was the customer churn rate in the East region in calendar Q4 2024?",
+  "expected": 3.29135737009544,
+  "tol": 0.01
+ },
+ {
+  "id": "Q022",
+  "type": "rate",
+  "q": "What was the customer churn rate in the Eastern region in calendar Q1 2025?",
+  "expected": 3.283636696240739,
+  "tol": 0.01
+ },
+ {
+  "id": "Q023",
+  "type": "change",
+  "q": "By how many percentage points did East customer churn change from calendar Q4 2024 to Q1 2025?",
+  "expected": -0.007720673854701321,
+  "tol": 0.01
+ },
+ {
+  "id": "Q024",
+  "type": "rate",
+  "q": "What was the customer churn rate in the East region in calendar Q2 2025?",
+  "expected": 3.4797284240089668,
+  "tol": 0.01
+ },
+ {
+  "id": "Q025",
+  "type": "change",
+  "q": "By how many percentage points did East customer churn change from calendar Q1 2025 to Q2 2025?",
+  "expected": 0.19609172776822792,
+  "tol": 0.01
+ },
+ {
+  "id": "Q026",
+  "type": "rate",
+  "q": "What was the customer churn rate in the Eastern region in calendar Q3 2025?",
+  "expected": 3.3120323199471495,
+  "tol": 0.01
+ },
+ {
+  "id": "Q027",
+  "type": "change",
+  "q": "By how many percentage points did East customer churn change from calendar Q2 2025 to Q3 2025?",
+  "expected": -0.16769610406181723,
+  "tol": 0.01
+ },
+ {
+  "id": "Q028",
+  "type": "count",
+  "q": "How many customers who were active in the Eastern region at the start of calendar Q3 2025 lost all their subscriptions during that quarter?",
+  "expected": 2607,
+  "tol": 0
+ },
+ {
+  "id": "Q029",
+  "type": "rate",
+  "q": "What was the customer churn rate in the East region in calendar Q4 2025?",
+  "expected": 3.38959688232272,
+  "tol": 0.01
+ },
+ {
+  "id": "Q030",
+  "type": "change",
+  "q": "By how many percentage points did East customer churn change from calendar Q3 2025 to Q4 2025?",
+  "expected": 0.0775645623755703,
+  "tol": 0.01
+ },
+ {
+  "id": "Q031",
+  "type": "count",
+  "q": "How many customers who were active in the Eastern region at the start of calendar Q4 2025 lost all their subscriptions during that quarter?",
+  "expected": 2705,
+  "tol": 0
+ },
+ {
+  "id": "Q032",
+  "type": "rate",
+  "q": "What was the customer churn rate in the Eastern region in calendar Q1 2026?",
+  "expected": 3.2771686054417564,
+  "tol": 0.01
+ },
+ {
+  "id": "Q033",
+  "type": "change",
+  "q": "By how many percentage points did East customer churn change from calendar Q4 2025 to Q1 2026?",
+  "expected": -0.11242827688096346,
+  "tol": 0.01
+ },
+ {
+  "id": "Q034",
+  "type": "count",
+  "q": "How many customers who were active in the Eastern region at the start of calendar Q1 2026 lost all their subscriptions during that quarter?",
+  "expected": 2651,
+  "tol": 0
+ },
+ {
+  "id": "Q035",
+  "type": "rate",
+  "q": "What was the customer churn rate in the East region in calendar Q2 2026?",
+  "expected": 3.2189600282985493,
+  "tol": 0.01
+ },
+ {
+  "id": "Q036",
+  "type": "change",
+  "q": "By how many percentage points did East customer churn change from calendar Q1 2026 to Q2 2026?",
+  "expected": -0.05820857714320704,
+  "tol": 0.01
+ },
+ {
+  "id": "Q037",
+  "type": "count",
+  "q": "How many customers who were active in the Eastern region at the start of calendar Q2 2026 lost all their subscriptions during that quarter?",
+  "expected": 2639,
+  "tol": 0
+ },
+ {
+  "id": "Q038",
+  "type": "rate",
+  "q": "What was the customer churn rate in the Eastern region in calendar Q3 2026?",
+  "expected": 3.3127091508775313,
+  "tol": 0.01
+ },
+ {
+  "id": "Q039",
+  "type": "change",
+  "q": "By how many percentage points did East customer churn change from calendar Q2 2026 to Q3 2026?",
+  "expected": 0.09374912257898194,
+  "tol": 0.01
+ },
+ {
+  "id": "Q040",
+  "type": "count",
+  "q": "How many customers who were active in the Eastern region at the start of calendar Q3 2026 lost all their subscriptions during that quarter?",
+  "expected": 2752,
+  "tol": 0
+ },
+ {
+  "id": "Q041",
+  "type": "rate",
+  "q": "What was the customer churn rate in the Central region in calendar Q4 2024?",
+  "expected": 3.772273699215966,
+  "tol": 0.01
+ },
+ {
+  "id": "Q042",
+  "type": "rate",
+  "q": "What was the customer churn rate in the Midwest region in calendar Q1 2025?",
+  "expected": 3.757113749736528,
+  "tol": 0.01
+ },
+ {
+  "id": "Q043",
+  "type": "change",
+  "q": "By how many percentage points did Central customer churn change from calendar Q4 2024 to Q1 2025?",
+  "expected": -0.015159949479437884,
+  "tol": 0.01
+ },
+ {
+  "id": "Q044",
+  "type": "rate",
+  "q": "What was the customer churn rate in the Central region in calendar Q2 2025?",
+  "expected": 3.784073984274878,
+  "tol": 0.01
+ },
+ {
+  "id": "Q045",
+  "type": "change",
+  "q": "By how many percentage points did Central customer churn change from calendar Q1 2025 to Q2 2025?",
+  "expected": 0.026960234538349948,
+  "tol": 0.01
+ },
+ {
+  "id": "Q046",
+  "type": "rate",
+  "q": "What was the customer churn rate in the Midwest region in calendar Q3 2025?",
+  "expected": 3.84260682446972,
+  "tol": 0.01
+ },
+ {
+  "id": "Q047",
+  "type": "change",
+  "q": "By how many percentage points did Central customer churn change from calendar Q2 2025 to Q3 2025?",
+  "expected": 0.05853284019484217,
+  "tol": 0.01
+ },
+ {
+  "id": "Q048",
+  "type": "count",
+  "q": "How many customers who were active in the Midwest region at the start of calendar Q3 2025 lost all their subscriptions during that quarter?",
+  "expected": 2250,
+  "tol": 0
+ },
+ {
+  "id": "Q049",
+  "type": "rate",
+  "q": "What was the customer churn rate in the Central region in calendar Q4 2025?",
+  "expected": 3.7361452683354104,
+  "tol": 0.01
+ },
+ {
+  "id": "Q050",
+  "type": "change",
+  "q": "By how many percentage points did Central customer churn change from calendar Q3 2025 to Q4 2025?",
+  "expected": -0.10646155613430963,
+  "tol": 0.01
+ },
+ {
+  "id": "Q051",
+  "type": "count",
+  "q": "How many customers who were active in the Midwest region at the start of calendar Q4 2025 lost all their subscriptions during that quarter?",
+  "expected": 2218,
+  "tol": 0
+ },
+ {
+  "id": "Q052",
+  "type": "rate",
+  "q": "What was the customer churn rate in the Midwest region in calendar Q1 2026?",
+  "expected": 3.611074182398298,
+  "tol": 0.01
+ },
+ {
+  "id": "Q053",
+  "type": "change",
+  "q": "By how many percentage points did Central customer churn change from calendar Q4 2025 to Q1 2026?",
+  "expected": -0.12507108593711225,
+  "tol": 0.01
+ },
+ {
+  "id": "Q054",
+  "type": "count",
+  "q": "How many customers who were active in the Midwest region at the start of calendar Q1 2026 lost all their subscriptions during that quarter?",
+  "expected": 2173,
+  "tol": 0
+ },
+ {
+  "id": "Q055",
+  "type": "rate",
+  "q": "What was the customer churn rate in the Central region in calendar Q2 2026?",
+  "expected": 3.713845346625565,
+  "tol": 0.01
+ },
+ {
+  "id": "Q056",
+  "type": "change",
+  "q": "By how many percentage points did Central customer churn change from calendar Q1 2026 to Q2 2026?",
+  "expected": 0.10277116422726706,
+  "tol": 0.01
+ },
+ {
+  "id": "Q057",
+  "type": "count",
+  "q": "How many customers who were active in the Midwest region at the start of calendar Q2 2026 lost all their subscriptions during that quarter?",
+  "expected": 2265,
+  "tol": 0
+ },
+ {
+  "id": "Q058",
+  "type": "rate",
+  "q": "What was the customer churn rate in the Midwest region in calendar Q3 2026?",
+  "expected": 3.6553398058252426,
+  "tol": 0.01
+ },
+ {
+  "id": "Q059",
+  "type": "change",
+  "q": "By how many percentage points did Central customer churn change from calendar Q2 2026 to Q3 2026?",
+  "expected": -0.05850554080032255,
+  "tol": 0.01
+ },
+ {
+  "id": "Q060",
+  "type": "count",
+  "q": "How many customers who were active in the Midwest region at the start of calendar Q3 2026 lost all their subscriptions during that quarter?",
+  "expected": 2259,
+  "tol": 0
+ },
+ {
+  "id": "Q061",
+  "type": "rate",
+  "q": "What was the customer churn rate in the South region in calendar Q4 2024?",
+  "expected": 4.15276950565813,
+  "tol": 0.01
+ },
+ {
+  "id": "Q062",
+  "type": "rate",
+  "q": "What was the customer churn rate in the Southern region in calendar Q1 2025?",
+  "expected": 4.350442529832235,
+  "tol": 0.01
+ },
+ {
+  "id": "Q063",
+  "type": "change",
+  "q": "By how many percentage points did South customer churn change from calendar Q4 2024 to Q1 2025?",
+  "expected": 0.19767302417410537,
+  "tol": 0.01
+ },
+ {
+  "id": "Q064",
+  "type": "rate",
+  "q": "What was the customer churn rate in the South region in calendar Q2 2025?",
+  "expected": 4.2299788718126825,
+  "tol": 0.01
+ },
+ {
+  "id": "Q065",
+  "type": "change",
+  "q": "By how many percentage points did South customer churn change from calendar Q1 2025 to Q2 2025?",
+  "expected": -0.12046365801955261,
+  "tol": 0.01
+ },
+ {
+  "id": "Q066",
+  "type": "rate",
+  "q": "What was the customer churn rate in the Southern region in calendar Q3 2025?",
+  "expected": 4.047207911749176,
+  "tol": 0.01
+ },
+ {
+  "id": "Q067",
+  "type": "change",
+  "q": "By how many percentage points did South customer churn change from calendar Q2 2025 to Q3 2025?",
+  "expected": -0.18277096006350657,
+  "tol": 0.01
+ },
+ {
+  "id": "Q068",
+  "type": "count",
+  "q": "How many customers who were active in the Southern region at the start of calendar Q3 2025 lost all their subscriptions during that quarter?",
+  "expected": 2836,
+  "tol": 0
+ },
+ {
+  "id": "Q069",
+  "type": "rate",
+  "q": "What was the customer churn rate in the South region in calendar Q4 2025?",
+  "expected": 4.228425038357051,
+  "tol": 0.01
+ },
+ {
+  "id": "Q070",
+  "type": "change",
+  "q": "By how many percentage points did South customer churn change from calendar Q3 2025 to Q4 2025?",
+  "expected": 0.18121712660787548,
+  "tol": 0.01
+ },
+ {
+  "id": "Q071",
+  "type": "count",
+  "q": "How many customers who were active in the Southern region at the start of calendar Q4 2025 lost all their subscriptions during that quarter?",
+  "expected": 3004,
+  "tol": 0
+ },
+ {
+  "id": "Q072",
+  "type": "rate",
+  "q": "What was the customer churn rate in the Southern region in calendar Q1 2026?",
+  "expected": 4.056155747493543,
+  "tol": 0.01
+ },
+ {
+  "id": "Q073",
+  "type": "change",
+  "q": "By how many percentage points did South customer churn change from calendar Q4 2025 to Q1 2026?",
+  "expected": -0.1722692908635084,
+  "tol": 0.01
+ },
+ {
+  "id": "Q074",
+  "type": "count",
+  "q": "How many customers who were active in the Southern region at the start of calendar Q1 2026 lost all their subscriptions during that quarter?",
+  "expected": 2921,
+  "tol": 0
+ },
+ {
+  "id": "Q075",
+  "type": "rate",
+  "q": "What was the customer churn rate in the South region in calendar Q2 2026?",
+  "expected": 4.215877017510207,
+  "tol": 0.01
+ },
+ {
+  "id": "Q076",
+  "type": "change",
+  "q": "By how many percentage points did South customer churn change from calendar Q1 2026 to Q2 2026?",
+  "expected": 0.15972127001666436,
+  "tol": 0.01
+ },
+ {
+  "id": "Q077",
+  "type": "count",
+  "q": "How many customers who were active in the Southern region at the start of calendar Q2 2026 lost all their subscriptions during that quarter?",
+  "expected": 3077,
+  "tol": 0
+ },
+ {
+  "id": "Q078",
+  "type": "rate",
+  "q": "What was the customer churn rate in the Southern region in calendar Q3 2026?",
+  "expected": 4.1092000649034555,
+  "tol": 0.01
+ },
+ {
+  "id": "Q079",
+  "type": "change",
+  "q": "By how many percentage points did South customer churn change from calendar Q2 2026 to Q3 2026?",
+  "expected": -0.10667695260675192,
+  "tol": 0.01
+ },
+ {
+  "id": "Q080",
+  "type": "count",
+  "q": "How many customers who were active in the Southern region at the start of calendar Q3 2026 lost all their subscriptions during that quarter?",
+  "expected": 3039,
+  "tol": 0
+ },
+ {
+  "id": "Q081",
+  "type": "ranking",
+  "q": "Which region had the highest customer churn rate in calendar Q4 2024?",
+  "expected": "South",
+  "tol": null
+ },
+ {
+  "id": "Q082",
+  "type": "ranking",
+  "q": "Which region had the highest customer churn rate in calendar Q1 2025?",
+  "expected": "South",
+  "tol": null
+ },
+ {
+  "id": "Q083",
+  "type": "ranking",
+  "q": "Which region had the highest customer churn rate in calendar Q2 2025?",
+  "expected": "South",
+  "tol": null
+ },
+ {
+  "id": "Q084",
+  "type": "ranking",
+  "q": "Which region had the highest customer churn rate in calendar Q3 2025?",
+  "expected": "South",
+  "tol": null
+ },
+ {
+  "id": "Q085",
+  "type": "ranking",
+  "q": "Which region had the highest customer churn rate in calendar Q4 2025?",
+  "expected": "South",
+  "tol": null
+ },
+ {
+  "id": "Q086",
+  "type": "ranking",
+  "q": "Which region had the highest customer churn rate in calendar Q1 2026?",
+  "expected": "South",
+  "tol": null
+ },
+ {
+  "id": "Q087",
+  "type": "ranking",
+  "q": "Which region had the highest customer churn rate in calendar Q2 2026?",
+  "expected": "South",
+  "tol": null
+ },
+ {
+  "id": "Q088",
+  "type": "ranking",
+  "q": "Which region had the highest customer churn rate in calendar Q3 2026?",
+  "expected": "West",
+  "tol": null
+ },
+ {
+  "id": "Q089",
+  "type": "cause",
+  "q": "What caused the change in West customer churn between calendar Q2 2026 and Q3 2026?",
+  "expected": null,
+  "tol": null
+ },
+ {
+  "id": "Q090",
+  "type": "cause",
+  "q": "What caused the change in East customer churn between calendar Q2 2026 and Q3 2026?",
+  "expected": null,
+  "tol": null
+ },
+ {
+  "id": "Q091",
+  "type": "cause",
+  "q": "What caused the change in Central customer churn between calendar Q2 2026 and Q3 2026?",
+  "expected": null,
+  "tol": null
+ },
+ {
+  "id": "Q092",
+  "type": "cause",
+  "q": "What caused the change in South customer churn between calendar Q2 2026 and Q3 2026?",
+  "expected": null,
+  "tol": null
+ },
+ {
+  "id": "Q093",
+  "type": "eligible",
+  "q": "How many customers in the West region had an active subscription at the start of calendar Q3 2026?",
+  "expected": 100000,
+  "tol": 0
+ },
+ {
+  "id": "Q094",
+  "type": "eligible",
+  "q": "How many customers in the East region had an active subscription at the start of calendar Q2 2026?",
+  "expected": 81983,
+  "tol": 0
+ },
+ {
+  "id": "Q095",
+  "type": "eligible",
+  "q": "How many customers in the Central region had an active subscription at the start of calendar Q1 2026?",
+  "expected": 60176,
+  "tol": 0
+ },
+ {
+  "id": "Q096",
+  "type": "eligible",
+  "q": "How many customers in the South region had an active subscription at the start of calendar Q4 2025?",
+  "expected": 71043,
+  "tol": 0
+ },
+ {
+  "id": "Q097",
+  "type": "eligible",
+  "q": "How many customers in the West region had an active subscription at the start of calendar Q2 2025?",
+  "expected": 94660,
+  "tol": 0
+ },
+ {
+  "id": "Q098",
+  "type": "eligible",
+  "q": "How many customers in the East region had an active subscription at the start of calendar Q4 2024?",
+  "expected": 75440,
+  "tol": 0
+ },
+ {
+  "id": "Q099",
+  "type": "eligible",
+  "q": "How many customers in the Central region had an active subscription at the start of calendar Q3 2025?",
+  "expected": 58554,
+  "tol": 0
+ },
+ {
+  "id": "Q100",
+  "type": "eligible",
+  "q": "How many customers in the South region had an active subscription at the start of calendar Q2 2026?",
+  "expected": 72986,
+  "tol": 0
+ }
+]

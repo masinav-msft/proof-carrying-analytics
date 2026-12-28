@@ -1,0 +1,307 @@
+{
+  "stage": {
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/dataAgent/definition/stageConfiguration/1.0.0/schema.json",
+    "aiInstructions": "CUSTOMER_CHURN_RATE version 1.0 is the only approved churn metric. Use the governed churn measures; never recompute churn from other columns.\nPopulation: customers active at quarter start. Churn event: first loss of all active subscriptions in the quarter, counted once.\nQuarters are UTC calendar quarters. Q3 2026 is 2026-Q3 (1 July to 1 October 2026, end excluded). Never use fiscal quarters unless asked.\nWestern and West are the same region. Region means region at quarter start.\nAlways state eligible customers, churned customers, the rate to two decimals and the release id.\nAlways give the overall regional rate first, before any plan breakdown.\nFor a comparison, report the change in percentage points and break it down by plan.\nFor why questions, describe signal evidence as association only. Compare exposed and unexposed churners per 1,000 customer-days. Never say a signal caused churn. State that the cause is not established."
+  },
+  "datasource": {
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/dataAgent/definition/dataSource/1.0.0/schema.json",
+    "workspaceId": "<workspace-id>",
+    "metadata": {},
+    "userDescription": null,
+    "artifactId": "<item-id>",
+    "displayName": "pca_churn_governed",
+    "type": "semantic_model",
+    "dataSourceInstructions": null,
+    "elements": [
+      {
+        "id": "91e5c39b-a552-40f4-920d-29e9e0b1f15a",
+        "is_selected": true,
+        "display_name": "Cohort",
+        "type": "semantic_model.table",
+        "description": null,
+        "children": [
+          {
+            "id": "ce21829d-b687-4582-bd56-dcd43ac270fe",
+            "is_selected": true,
+            "display_name": "Customer Id",
+            "type": "semantic_model.column",
+            "description": null,
+            "children": [],
+            "data_type": "Integer"
+          },
+          {
+            "id": "6466ea4b-49b1-4db3-8209-f9cd0b86f72b",
+            "is_selected": true,
+            "display_name": "Quarter",
+            "type": "semantic_model.column",
+            "description": null,
+            "children": [],
+            "data_type": "Text"
+          },
+          {
+            "id": "71723471-9aff-4b87-98bf-47f37f4fe8e3",
+            "is_selected": true,
+            "display_name": "Region",
+            "type": "semantic_model.column",
+            "description": null,
+            "children": [],
+            "data_type": "Text"
+          },
+          {
+            "id": "b7f7fbd1-be4d-4c65-ac3d-d9e7086a0321",
+            "is_selected": true,
+            "display_name": "Plan",
+            "type": "semantic_model.column",
+            "description": null,
+            "children": [],
+            "data_type": "Text"
+          },
+          {
+            "id": "71e92f21-3f79-4d7e-b6b4-97c2dc4d8bb4",
+            "is_selected": true,
+            "display_name": "Is Churned",
+            "type": "semantic_model.column",
+            "description": null,
+            "children": [],
+            "data_type": "Integer"
+          },
+          {
+            "id": "863308b9-cbd3-484d-89d8-974cbccc7fc7",
+            "is_selected": true,
+            "display_name": "Release Id",
+            "type": "semantic_model.column",
+            "description": null,
+            "children": [],
+            "data_type": "Text"
+          },
+          {
+            "id": "e61d560d-ddee-46a3-84e4-85d11558d1dd",
+            "is_selected": true,
+            "display_name": "Eligible Customers",
+            "type": "semantic_model.measure",
+            "description": null,
+            "children": []
+          },
+          {
+            "id": "ecba3993-b2b4-4c89-a896-fbdf130b82dc",
+            "is_selected": true,
+            "display_name": "Churned Customers",
+            "type": "semantic_model.measure",
+            "description": null,
+            "children": []
+          },
+          {
+            "id": "135bfd91-7a61-4a75-97fb-796dac3a29e1",
+            "is_selected": true,
+            "display_name": "Customer Churn Rate",
+            "type": "semantic_model.measure",
+            "description": null,
+            "children": []
+          },
+          {
+            "id": "0f7193be-ea0a-4e89-a5fe-580c3006c198",
+            "is_selected": true,
+            "display_name": "Churn Rate Change (pp)",
+            "type": "semantic_model.measure",
+            "description": null,
+            "children": []
+          },
+          {
+            "id": "b169d20b-6a74-45c5-9498-7ab36c228ac5",
+            "is_selected": true,
+            "display_name": "Release In Use",
+            "type": "semantic_model.measure",
+            "description": null,
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "168584a0-b027-4ca3-92c8-72254f7b1c68",
+        "is_selected": true,
+        "display_name": "Region",
+        "type": "semantic_model.table",
+        "description": null,
+        "children": [
+          {
+            "id": "075e6445-3257-4f32-9971-af551c9540e0",
+            "is_selected": true,
+            "display_name": "Region",
+            "type": "semantic_model.column",
+            "description": null,
+            "children": [],
+            "data_type": "Text"
+          }
+        ]
+      },
+      {
+        "id": "e9bd84c3-ee63-42d5-8f43-a33448088236",
+        "is_selected": true,
+        "display_name": "Plan",
+        "type": "semantic_model.table",
+        "description": null,
+        "children": [
+          {
+            "id": "9976d682-3064-47cc-9fa6-80cfee2b4737",
+            "is_selected": true,
+            "display_name": "Plan",
+            "type": "semantic_model.column",
+            "description": null,
+            "children": [],
+            "data_type": "Text"
+          }
+        ]
+      },
+      {
+        "id": "cbb1f397-7bd2-445f-894b-3637a1f448f7",
+        "is_selected": true,
+        "display_name": "Calendar Quarter",
+        "type": "semantic_model.table",
+        "description": null,
+        "children": [
+          {
+            "id": "dc7c7b7a-86f6-4623-8a34-0763b2cbe74d",
+            "is_selected": true,
+            "display_name": "Quarter",
+            "type": "semantic_model.column",
+            "description": null,
+            "children": [],
+            "data_type": "Text"
+          },
+          {
+            "id": "87e69ab0-d3a6-4005-b3ec-cb9dab4ecfe3",
+            "is_selected": true,
+            "display_name": "Quarter Start",
+            "type": "semantic_model.column",
+            "description": null,
+            "children": [],
+            "data_type": "Date"
+          },
+          {
+            "id": "833f2b85-cf68-41a8-befc-20d3b0ac2e9f",
+            "is_selected": true,
+            "display_name": "Next Quarter Start",
+            "type": "semantic_model.column",
+            "description": null,
+            "children": [],
+            "data_type": "Date"
+          }
+        ]
+      },
+      {
+        "id": "9744b1ce-4f10-466a-abfd-a9dbee74e907",
+        "is_selected": true,
+        "display_name": "Signal Evidence",
+        "type": "semantic_model.table",
+        "description": null,
+        "children": [
+          {
+            "id": "5c9e44b0-e6e7-4c86-b0e3-1b18bdbb9eef",
+            "is_selected": true,
+            "display_name": "Quarter",
+            "type": "semantic_model.column",
+            "description": null,
+            "children": [],
+            "data_type": "Text"
+          },
+          {
+            "id": "ec3c3c01-9948-4096-b9e3-00b163c7bdc8",
+            "is_selected": true,
+            "display_name": "Region",
+            "type": "semantic_model.column",
+            "description": null,
+            "children": [],
+            "data_type": "Text"
+          },
+          {
+            "id": "5e908388-e321-4fe7-85ad-30717a28416f",
+            "is_selected": true,
+            "display_name": "Signal",
+            "type": "semantic_model.column",
+            "description": null,
+            "children": [],
+            "data_type": "Text"
+          },
+          {
+            "id": "e28d9f62-010c-4c2b-b769-e729bf1ce038",
+            "is_selected": true,
+            "display_name": "Event Count",
+            "type": "semantic_model.column",
+            "description": null,
+            "children": [],
+            "data_type": "Integer"
+          },
+          {
+            "id": "f6b72739-c823-44ff-8ff9-d35cff6e76a7",
+            "is_selected": true,
+            "display_name": "Exposed Customers",
+            "type": "semantic_model.column",
+            "description": null,
+            "children": [],
+            "data_type": "Integer"
+          },
+          {
+            "id": "24892de4-2cec-4646-8fe5-c683210b3c83",
+            "is_selected": true,
+            "display_name": "Exposed Churned",
+            "type": "semantic_model.column",
+            "description": null,
+            "children": [],
+            "data_type": "Integer"
+          },
+          {
+            "id": "7f846127-a37c-4e88-b56c-f3e88123178b",
+            "is_selected": true,
+            "display_name": "Unexposed Churned",
+            "type": "semantic_model.column",
+            "description": null,
+            "children": [],
+            "data_type": "Integer"
+          },
+          {
+            "id": "ca2b7154-8418-4a69-aa15-bec5d6ae0888",
+            "is_selected": true,
+            "display_name": "Exposed Rate",
+            "type": "semantic_model.column",
+            "description": null,
+            "children": [],
+            "data_type": "Number"
+          },
+          {
+            "id": "9f9250bd-832c-4d38-91fc-30ebef62edb3",
+            "is_selected": true,
+            "display_name": "Unexposed Rate",
+            "type": "semantic_model.column",
+            "description": null,
+            "children": [],
+            "data_type": "Number"
+          },
+          {
+            "id": "34af68b8-f430-4656-82ae-1cd292b2c0ac",
+            "is_selected": true,
+            "display_name": "Signal Events",
+            "type": "semantic_model.measure",
+            "description": null,
+            "children": []
+          },
+          {
+            "id": "6c7a48af-9c1d-4119-8f18-4b4f2626c576",
+            "is_selected": true,
+            "display_name": "Exposed Churners per 1000 Days",
+            "type": "semantic_model.measure",
+            "description": null,
+            "children": []
+          },
+          {
+            "id": "e475479b-388a-41cd-9de1-912e10efac68",
+            "is_selected": true,
+            "display_name": "Unexposed Churners per 1000 Days",
+            "type": "semantic_model.measure",
+            "description": null,
+            "children": []
+          }
+        ]
+      }
+    ]
+  }
+}

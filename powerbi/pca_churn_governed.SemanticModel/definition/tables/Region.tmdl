@@ -1,0 +1,16 @@
+
+table Region
+
+
+	/// Region at quarter start: West, East, Central, South
+	column Region
+		dataType: string
+		summarizeBy: none
+		sourceColumn: region_name
+
+	partition Region = entity
+		mode: directLake
+		source
+			entityName: dim_region
+			schemaName: pca_gov
+			expressionSource: 'DirectLake - UC mirror'

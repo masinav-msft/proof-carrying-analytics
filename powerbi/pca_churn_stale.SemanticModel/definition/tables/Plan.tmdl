@@ -1,0 +1,16 @@
+
+table Plan
+
+
+	/// Plan held at quarter start
+	column Plan
+		dataType: string
+		summarizeBy: none
+		sourceColumn: plan_name
+
+	partition Plan = entity
+		mode: directLake
+		source
+			entityName: dim_plan
+			schemaName: pca_gov
+			expressionSource: 'DirectLake - UC mirror'

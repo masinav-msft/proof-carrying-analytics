@@ -1,0 +1,10 @@
+-- Raw operational tables (release {REL}). Comments describe content only; they do not define churn.
+CREATE OR REPLACE TABLE {RAW}.dim_customer COMMENT 'One row per customer.' AS SELECT customer_id, signup_ts, current_region, segment FROM read_files('{VOL}/dim_customer.parquet');
+CREATE OR REPLACE TABLE {RAW}.dim_region_alias COMMENT 'Maps spoken region names to region_name.' AS SELECT alias, region_name FROM read_files('{VOL}/dim_region_alias.parquet');
+CREATE OR REPLACE TABLE {RAW}.dim_quarter COMMENT 'Calendar quarters in UTC, with the fiscal quarter label used by Finance.' AS SELECT quarter_id, quarter_start_utc, next_quarter_start_utc, fiscal_quarter FROM read_files('{VOL}/dim_quarter.parquet');
+CREATE OR REPLACE TABLE {RAW}.customer_region_history COMMENT 'Customer region with effective dates.' AS SELECT customer_id, region_name, valid_from, valid_to FROM read_files('{VOL}/customer_region_history.parquet');
+CREATE OR REPLACE TABLE {RAW}.fact_subscriptions COMMENT 'One row per subscription line. end_ts is null while the line is active.' AS SELECT subscription_id, customer_id, plan_name, line_type, start_ts, end_ts, monthly_fee_usd FROM read_files('{VOL}/fact_subscriptions_r0.parquet');
+CREATE OR REPLACE TABLE {RAW}.fact_churn COMMENT 'Churn events delivered by the CRM event stream (at-least-once delivery).' AS SELECT churn_event_id, customer_id, event_ts, ingest_ts, region_at_event, reason_code FROM read_files('{VOL}/fact_churn_r0.parquet');
+CREATE OR REPLACE TABLE {RAW}.fact_network_incidents COMMENT 'Network incidents by region.' AS SELECT incident_id, region_name, start_ts, duration_min, severity FROM read_files('{VOL}/fact_network_incidents.parquet');
+CREATE OR REPLACE TABLE {RAW}.fact_customer_complaints COMMENT 'Customer complaints.' AS SELECT complaint_id, customer_id, complaint_ts, category FROM read_files('{VOL}/fact_customer_complaints.parquet');
+CREATE OR REPLACE TABLE {RAW}.fact_promotion_expirations COMMENT 'Promotional price expirations by customer.' AS SELECT promotion_id, customer_id, expiry_ts FROM read_files('{VOL}/fact_promotion_expirations.parquet');

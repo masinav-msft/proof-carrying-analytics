@@ -1,0 +1,15 @@
+{
+  "databricks_host": "https://adb-0000000000000000.0.azuredatabricks.net",
+  "warehouse_id": "<sql-warehouse-id>",
+  "catalog": "<catalog>",
+  "raw_schema": "pca_lab",
+  "gov_schema": "pca_gov",
+  "fabric_workspace_id": "<workspace-guid>",
+  "fabric_folder_id": "<folder-guid or empty>",
+  "fabric_databricks_connection_id": "<connection-guid>",
+  "mirror_principal": "<principal used by that connection>",
+  "openai_endpoint": "https://<foundry-resource>.cognitiveservices.azure.com/",
+  "openai_deployment": "gpt-4.1-mini",
+  "keyvault_key_id": "https://<vault>.vault.azure.net/keys/pca-signing"
+}
+

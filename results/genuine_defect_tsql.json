@@ -1,0 +1,7 @@
+{
+  "note": "Genuine defect found while building the POC (not an injected fault). First version of sql/fabric/churn_independent.sql, release 2026-Q3-R0.",
+  "defect": "covered_to was ordered by (start_ts, subscription_id) but the island counter by (start_ts, end_ts). For customers whose add-on line starts at the same instant as the primary line, the tie split one coverage period into two, so cancelling only the add-on looked like churn.",
+  "observed": {"2026-Q2": {"eligible": 100000, "churned": 4675}, "2026-Q3": {"eligible": 100000, "churned": 4971}},
+  "reference": {"2026-Q2": {"eligible": 100000, "churned": 3800}, "2026-Q3": {"eligible": 100000, "churned": 4100}},
+  "lesson": "Eligible counts matched exactly. Only the churned count and the ID digests exposed the error."
+}

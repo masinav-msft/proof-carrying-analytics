@@ -1,0 +1,42 @@
+{
+  "version": 2,
+  "config": {
+    "sample_questions": [
+      {
+        "id": "c6d630322deb4c149ade75ddba8127d7",
+        "question": [
+          "What was the customer churn rate in the Western region during Q3 2026, and why did it increase compared with Q2 2026?"
+        ]
+      }
+    ]
+  },
+  "data_sources": {
+    "tables": [
+      {
+        "identifier": "<catalog>.pca_gov.churn_signal_evidence"
+      }
+    ],
+    "metric_views": [
+      {
+        "identifier": "<catalog>.pca_gov.churn_metrics"
+      }
+    ]
+  },
+  "instructions": {
+    "text_instructions": [
+      {
+        "id": "e6dd6cda4ef4487ba7ab5c4353a03ba9",
+        "content": [
+          "CUSTOMER_CHURN_RATE version 1.0 is the only approved churn metric. Use the governed churn measures; never recompute churn from other columns.\n",
+          "Population: customers active at quarter start. Churn event: first loss of all active subscriptions in the quarter, counted once.\n",
+          "Quarters are UTC calendar quarters. Q3 2026 is 2026-Q3 (1 July to 1 October 2026, end excluded). Never use fiscal quarters unless asked.\n",
+          "Western and West are the same region. Region means region at quarter start.\n",
+          "Always state eligible customers, churned customers, the rate to two decimals and the release id.\n",
+          "Always give the overall regional rate first, before any plan breakdown.\n",
+          "For a comparison, report the change in percentage points and break it down by plan.\n",
+          "For why questions, describe signal evidence as association only. Compare exposed and unexposed churners per 1,000 customer-days. Never say a signal caused churn. State that the cause is not established.\n"
+        ]
+      }
+    ]
+  }
+}

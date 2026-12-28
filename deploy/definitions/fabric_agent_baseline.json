@@ -1,0 +1,477 @@
+{
+  "stage": {
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/dataAgent/definition/stageConfiguration/1.0.0/schema.json",
+    "aiInstructions": null
+  },
+  "datasource": {
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/dataAgent/definition/dataSource/1.0.0/schema.json",
+    "workspaceId": "<workspace-id>",
+    "metadata": {},
+    "userDescription": null,
+    "artifactId": "<item-id>",
+    "displayName": "pca_uc_mirror",
+    "type": "mirrored_azure_databricks_catalog",
+    "dataSourceInstructions": null,
+    "elements": [
+      {
+        "id": "089c0af1-d84e-4326-9893-261a03758ef2",
+        "is_selected": false,
+        "display_name": "Schemas",
+        "type": "schema_grouping",
+        "description": null,
+        "children": [
+          {
+            "id": "ce383b67-4ca8-4209-b2d3-917cec2dc136",
+            "is_selected": true,
+            "display_name": "pca_lab",
+            "type": "mirrored_database.schema",
+            "description": null,
+            "children": [
+              {
+                "id": "fb316c20-385a-4203-9746-0eacc7dcdcbd",
+                "is_selected": false,
+                "display_name": "Tables",
+                "type": "table_grouping",
+                "description": null,
+                "children": [
+                  {
+                    "id": "bc44766a-6d52-4cd6-ae0b-a80949449250",
+                    "is_selected": true,
+                    "display_name": "customer_region_history",
+                    "type": "mirrored_database.table",
+                    "description": null,
+                    "children": [
+                      {
+                        "id": "63007137-e23e-4315-9719-a8ed080761c5",
+                        "is_selected": true,
+                        "display_name": "customer_id",
+                        "type": "mirrored_database.column",
+                        "description": null,
+                        "children": [],
+                        "data_type": "bigint"
+                      },
+                      {
+                        "id": "17449740-cd13-4da9-9ce3-3208c58dbfcd",
+                        "is_selected": true,
+                        "display_name": "region_name",
+                        "type": "mirrored_database.column",
+                        "description": null,
+                        "children": [],
+                        "data_type": "varchar"
+                      },
+                      {
+                        "id": "1f482a35-c05d-4ab5-a049-d2b963b07a5e",
+                        "is_selected": true,
+                        "display_name": "valid_from",
+                        "type": "mirrored_database.column",
+                        "description": null,
+                        "children": [],
+                        "data_type": "datetime2"
+                      },
+                      {
+                        "id": "6a2d68be-ff4d-45c3-8e3d-b62d192344b0",
+                        "is_selected": true,
+                        "display_name": "valid_to",
+                        "type": "mirrored_database.column",
+                        "description": null,
+                        "children": [],
+                        "data_type": "datetime2"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "f4950713-cf02-4d67-8250-7e6ab06ddd0d",
+                    "is_selected": true,
+                    "display_name": "dim_customer",
+                    "type": "mirrored_database.table",
+                    "description": null,
+                    "children": [
+                      {
+                        "id": "e1b0309e-aead-4a0e-bca5-f6180b3c06f8",
+                        "is_selected": true,
+                        "display_name": "customer_id",
+                        "type": "mirrored_database.column",
+                        "description": null,
+                        "children": [],
+                        "data_type": "bigint"
+                      },
+                      {
+                        "id": "dd5878a6-0003-4c7a-be34-6ebdb034b370",
+                        "is_selected": true,
+                        "display_name": "signup_ts",
+                        "type": "mirrored_database.column",
+                        "description": null,
+                        "children": [],
+                        "data_type": "datetime2"
+                      },
+                      {
+                        "id": "0343d46d-d87e-4320-8385-28f48d8ba59e",
+                        "is_selected": true,
+                        "display_name": "current_region",
+                        "type": "mirrored_database.column",
+                        "description": null,
+                        "children": [],
+                        "data_type": "varchar"
+                      },
+                      {
+                        "id": "21f34580-7ccd-4ab1-bbe0-7efeb098ed59",
+                        "is_selected": true,
+                        "display_name": "segment",
+                        "type": "mirrored_database.column",
+                        "description": null,
+                        "children": [],
+                        "data_type": "varchar"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "88a0fdf5-e99e-460c-b09b-518008ac69c7",
+                    "is_selected": true,
+                    "display_name": "dim_quarter",
+                    "type": "mirrored_database.table",
+                    "description": null,
+                    "children": [
+                      {
+                        "id": "8c40be5f-7c46-42e7-aad7-3bee48974370",
+                        "is_selected": true,
+                        "display_name": "quarter_id",
+                        "type": "mirrored_database.column",
+                        "description": null,
+                        "children": [],
+                        "data_type": "varchar"
+                      },
+                      {
+                        "id": "eedff761-f535-46ac-a6b8-fb758cc54ab0",
+                        "is_selected": true,
+                        "display_name": "quarter_start_utc",
+                        "type": "mirrored_database.column",
+                        "description": null,
+                        "children": [],
+                        "data_type": "datetime2"
+                      },
+                      {
+                        "id": "0d71a3ba-67d8-40b9-be01-4207aa932fe5",
+                        "is_selected": true,
+                        "display_name": "next_quarter_start_utc",
+                        "type": "mirrored_database.column",
+                        "description": null,
+                        "children": [],
+                        "data_type": "datetime2"
+                      },
+                      {
+                        "id": "32c4c270-c979-491c-a129-0bef2d623bb6",
+                        "is_selected": true,
+                        "display_name": "fiscal_quarter",
+                        "type": "mirrored_database.column",
+                        "description": null,
+                        "children": [],
+                        "data_type": "varchar"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "380f7c7d-f5c3-4db6-8b4a-f707343aaf4e",
+                    "is_selected": true,
+                    "display_name": "dim_region_alias",
+                    "type": "mirrored_database.table",
+                    "description": null,
+                    "children": [
+                      {
+                        "id": "b1ad6f8f-e9bd-4b84-854a-64b2f959e435",
+                        "is_selected": true,
+                        "display_name": "alias",
+                        "type": "mirrored_database.column",
+                        "description": null,
+                        "children": [],
+                        "data_type": "varchar"
+                      },
+                      {
+                        "id": "fc9c1e16-344e-4e61-ba18-461d22b7afc9",
+                        "is_selected": true,
+                        "display_name": "region_name",
+                        "type": "mirrored_database.column",
+                        "description": null,
+                        "children": [],
+                        "data_type": "varchar"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "b199c498-f2b4-4dc2-8e9a-44463afcf4e4",
+                    "is_selected": true,
+                    "display_name": "fact_churn",
+                    "type": "mirrored_database.table",
+                    "description": null,
+                    "children": [
+                      {
+                        "id": "5b4a2883-3a91-4056-9e1f-66c7bf8d75b8",
+                        "is_selected": true,
+                        "display_name": "churn_event_id",
+                        "type": "mirrored_database.column",
+                        "description": null,
+                        "children": [],
+                        "data_type": "bigint"
+                      },
+                      {
+                        "id": "442cc35c-bbfe-4b3c-87b6-abfb290490e5",
+                        "is_selected": true,
+                        "display_name": "customer_id",
+                        "type": "mirrored_database.column",
+                        "description": null,
+                        "children": [],
+                        "data_type": "bigint"
+                      },
+                      {
+                        "id": "7472070b-45ed-4f23-87af-bde13c1ebfd4",
+                        "is_selected": true,
+                        "display_name": "event_ts",
+                        "type": "mirrored_database.column",
+                        "description": null,
+                        "children": [],
+                        "data_type": "datetime2"
+                      },
+                      {
+                        "id": "09c657e0-69df-4682-b2e2-d2524dae1391",
+                        "is_selected": true,
+                        "display_name": "ingest_ts",
+                        "type": "mirrored_database.column",
+                        "description": null,
+                        "children": [],
+                        "data_type": "datetime2"
+                      },
+                      {
+                        "id": "c9c50ecb-612b-4568-a222-6900e0fcdadb",
+                        "is_selected": true,
+                        "display_name": "region_at_event",
+                        "type": "mirrored_database.column",
+                        "description": null,
+                        "children": [],
+                        "data_type": "varchar"
+                      },
+                      {
+                        "id": "681340e0-a6e6-4774-a4e9-d9d406c5310a",
+                        "is_selected": true,
+                        "display_name": "reason_code",
+                        "type": "mirrored_database.column",
+                        "description": null,
+                        "children": [],
+                        "data_type": "varchar"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "bd59d864-4208-49ea-8490-63343aec08df",
+                    "is_selected": true,
+                    "display_name": "fact_customer_complaints",
+                    "type": "mirrored_database.table",
+                    "description": null,
+                    "children": [
+                      {
+                        "id": "9285141a-797a-4c80-b865-6dc6379216b7",
+                        "is_selected": true,
+                        "display_name": "complaint_id",
+                        "type": "mirrored_database.column",
+                        "description": null,
+                        "children": [],
+                        "data_type": "bigint"
+                      },
+                      {
+                        "id": "abcc32e8-d915-4835-9797-d0e9caf6802c",
+                        "is_selected": true,
+                        "display_name": "customer_id",
+                        "type": "mirrored_database.column",
+                        "description": null,
+                        "children": [],
+                        "data_type": "bigint"
+                      },
+                      {
+                        "id": "bd5c570f-f74a-41c6-ab0d-3e7774f219f8",
+                        "is_selected": true,
+                        "display_name": "complaint_ts",
+                        "type": "mirrored_database.column",
+                        "description": null,
+                        "children": [],
+                        "data_type": "datetime2"
+                      },
+                      {
+                        "id": "8d191536-b416-4afd-8dd4-7c844492bef8",
+                        "is_selected": true,
+                        "display_name": "category",
+                        "type": "mirrored_database.column",
+                        "description": null,
+                        "children": [],
+                        "data_type": "varchar"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "b127c80c-8663-42be-a374-6c3c10c44dd4",
+                    "is_selected": true,
+                    "display_name": "fact_network_incidents",
+                    "type": "mirrored_database.table",
+                    "description": null,
+                    "children": [
+                      {
+                        "id": "560b47c0-ed6b-4898-94e5-a1c52fab1aa0",
+                        "is_selected": true,
+                        "display_name": "incident_id",
+                        "type": "mirrored_database.column",
+                        "description": null,
+                        "children": [],
+                        "data_type": "bigint"
+                      },
+                      {
+                        "id": "bb3440e3-e568-44e3-8919-f3fde3cb804c",
+                        "is_selected": true,
+                        "display_name": "region_name",
+                        "type": "mirrored_database.column",
+                        "description": null,
+                        "children": [],
+                        "data_type": "varchar"
+                      },
+                      {
+                        "id": "1e909cf3-1646-4d34-94cd-99700a9a3cde",
+                        "is_selected": true,
+                        "display_name": "start_ts",
+                        "type": "mirrored_database.column",
+                        "description": null,
+                        "children": [],
+                        "data_type": "datetime2"
+                      },
+                      {
+                        "id": "83865c82-f957-4e6a-9961-6c630253a323",
+                        "is_selected": true,
+                        "display_name": "duration_min",
+                        "type": "mirrored_database.column",
+                        "description": null,
+                        "children": [],
+                        "data_type": "bigint"
+                      },
+                      {
+                        "id": "2df50029-a478-4117-961f-140ba19afac1",
+                        "is_selected": true,
+                        "display_name": "severity",
+                        "type": "mirrored_database.column",
+                        "description": null,
+                        "children": [],
+                        "data_type": "varchar"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "882cfa94-86f0-439d-8204-c1c5cb9b4c13",
+                    "is_selected": true,
+                    "display_name": "fact_promotion_expirations",
+                    "type": "mirrored_database.table",
+                    "description": null,
+                    "children": [
+                      {
+                        "id": "fd9bbdfe-1c0f-4402-981f-e2d9da931926",
+                        "is_selected": true,
+                        "display_name": "promotion_id",
+                        "type": "mirrored_database.column",
+                        "description": null,
+                        "children": [],
+                        "data_type": "bigint"
+                      },
+                      {
+                        "id": "b0e2c614-d753-4658-8037-0678cc18b716",
+                        "is_selected": true,
+                        "display_name": "customer_id",
+                        "type": "mirrored_database.column",
+                        "description": null,
+                        "children": [],
+                        "data_type": "bigint"
+                      },
+                      {
+                        "id": "1202e3a4-5245-4bf5-853d-b5b155483411",
+                        "is_selected": true,
+                        "display_name": "expiry_ts",
+                        "type": "mirrored_database.column",
+                        "description": null,
+                        "children": [],
+                        "data_type": "datetime2"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "281a9e60-9091-4b46-9a3f-118ecc85c79d",
+                    "is_selected": true,
+                    "display_name": "fact_subscriptions",
+                    "type": "mirrored_database.table",
+                    "description": null,
+                    "children": [
+                      {
+                        "id": "eeba68d4-e239-469b-9aad-55e6d134e263",
+                        "is_selected": true,
+                        "display_name": "subscription_id",
+                        "type": "mirrored_database.column",
+                        "description": null,
+                        "children": [],
+                        "data_type": "bigint"
+                      },
+                      {
+                        "id": "4e2439df-2b88-4e0a-9222-e4812072b2ff",
+                        "is_selected": true,
+                        "display_name": "customer_id",
+                        "type": "mirrored_database.column",
+                        "description": null,
+                        "children": [],
+                        "data_type": "bigint"
+                      },
+                      {
+                        "id": "b2a9a404-948e-47d3-afab-7fc46e8e0ccf",
+                        "is_selected": true,
+                        "display_name": "plan_name",
+                        "type": "mirrored_database.column",
+                        "description": null,
+                        "children": [],
+                        "data_type": "varchar"
+                      },
+                      {
+                        "id": "5e1e52a1-19cb-45f7-b25e-416fe6cb5b12",
+                        "is_selected": true,
+                        "display_name": "line_type",
+                        "type": "mirrored_database.column",
+                        "description": null,
+                        "children": [],
+                        "data_type": "varchar"
+                      },
+                      {
+                        "id": "c9527568-bb22-4632-9689-4b8a740ed3a7",
+                        "is_selected": true,
+                        "display_name": "start_ts",
+                        "type": "mirrored_database.column",
+                        "description": null,
+                        "children": [],
+                        "data_type": "datetime2"
+                      },
+                      {
+                        "id": "11a0a3d9-d0a1-476c-9203-daa2f1cb0481",
+                        "is_selected": true,
+                        "display_name": "end_ts",
+                        "type": "mirrored_database.column",
+                        "description": null,
+                        "children": [],
+                        "data_type": "datetime2"
+                      },
+                      {
+                        "id": "e24b70cb-b3e6-40ea-a1d0-1233239cc9a9",
+                        "is_selected": true,
+                        "display_name": "monthly_fee_usd",
+                        "type": "mirrored_database.column",
+                        "description": null,
+                        "children": [],
+                        "data_type": "float"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

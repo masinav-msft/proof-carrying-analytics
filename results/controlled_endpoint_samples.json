@@ -1,0 +1,331 @@
+{
+ "full": {
+  "status": "PARTIALLY VERIFIED",
+  "claims": {
+   "rate": "VERIFIED",
+   "comparison": "VERIFIED",
+   "cause": "INSUFFICIENT EVIDENCE"
+  },
+  "answer": "In the West region during 2026-Q3, the customer churn rate was 4.20% with 4,200 churned out of 100,000 eligible customers, up by 0.40 percentage points from 3.80% in 2026-Q2. The Premium plan churn rate rose from 2.67% to 2.78%, Prepaid Flex from 6.00% to 6.50%, and Standard from 3.60% to 4.02%. Signals show that PROMOTION_EXPIRY events had a strong association with churn, with exposed customers churning at 3.4x the unexposed rate in Q3, up from 3.3x in Q2. COMPLAINT signals showed a slight 1.1x association, considered not meaningful. NETWORK_INCIDENT data lacked customer-level exposure. The cause of the churn increase is not established but may relate to promotion expiries. Cause: INSUFFICIENT EVIDENCE. The signals are associations, not proof.",
+  "removed_sentences": [],
+  "intent": {
+   "region": "West",
+   "quarter": "2026-Q3",
+   "compare_to": "2026-Q2",
+   "asks_why": true,
+   "calendar": "calendar",
+   "clarify": null
+  },
+  "ms": 45453,
+  "tokens": 1458,
+  "evidence": [
+   {
+    "body": {
+     "schema_version": "1.0",
+     "verification_id": "PCA-4232131181F6",
+     "issued_at": "2026-12-28T21:36:24+00:00",
+     "claim_type": "rate",
+     "question": "What was the customer churn rate in the Western region during Q3 2026, and why did it increase compared with Q2 2026?",
+     "metric": {
+      "id": "CUSTOMER_CHURN_RATE",
+      "version": "1.0",
+      "contract_sha256": "940630c19eddc8de5260f0dbd306a5c0bb3212db1beef1a9a23cbd35b208292e"
+     },
+     "filters": {
+      "region": "West",
+      "quarter": "2026-Q3"
+     },
+     "data_context": {
+      "release_id": "2026-Q3-R1",
+      "ingest_cutoff_utc": "2026-10-08T06:00:00.000Z",
+      "subscriptions_version": "1",
+      "churn_version": "1",
+      "snapshot_version": "1"
+     },
+     "identity": {
+      "persona": "multi_region_analyst",
+      "authorized_regions": [
+       "Central",
+       "East",
+       "South",
+       "West"
+      ]
+     },
+     "executions": [
+      {
+       "engine": "databricks_sql",
+       "lineage": "governed_snapshot",
+       "eligible": 100000,
+       "churned": 4200,
+       "rate": 0.042,
+       "churned_digest": "17b5e37409d5a881bc2c823f544b02d00f8bf5b74500caf0c936ac3b50b0c8aa",
+       "eligible_digest": "6c837f7628fcc1f59ae914538810e8b7ef5795a5ac1b16c6d1a5f978e61ff6a6",
+       "release_id": "2026-Q3-R1",
+       "quarter": "2026-Q3",
+       "query_hash": "18a0d3355a62f50f00c019e26d50515e20ad0d726184f14105589898c4cc6068",
+       "execution_ref": "01f20306-b189-1966-b13f-aeb3c3ec9492",
+       "ms": 2525
+      },
+      {
+       "engine": "power_bi_dax",
+       "lineage": "governed_snapshot",
+       "eligible": 100000,
+       "churned": 4200,
+       "rate": 0.042,
+       "release_id": "2026-Q3-R1",
+       "quarter": "2026-Q3",
+       "query_hash": "de3d483e3b89be706ed9f56bbeecc4f8951cec6a7bf157b77b414b96a7513822",
+       "execution_ref": "bd809e7c-0886-4e1c-90ff-23bd91336971",
+       "ms": 10798
+      },
+      {
+       "engine": "fabric_tsql",
+       "lineage": "raw_gaps_and_islands",
+       "eligible": 100000,
+       "churned": 4200,
+       "rate": 0.042,
+       "churned_digest": "17b5e37409d5a881bc2c823f544b02d00f8bf5b74500caf0c936ac3b50b0c8aa",
+       "eligible_digest": "6c837f7628fcc1f59ae914538810e8b7ef5795a5ac1b16c6d1a5f978e61ff6a6",
+       "release_id": "2026-Q3-R1",
+       "quarter": "2026-Q3",
+       "query_hash": "b631a831e5ddbd274b3e70d6e1d1b5c9a5e694f08671ac1cb9d27b42296836c3",
+       "ms": 17040
+      }
+     ],
+     "reference_sha256": "5bef41a6367170beef7053ae9558d929184e6a23a7a0db8d32730f089da39acc",
+     "result": {
+      "eligible": 100000,
+      "churned": 4200,
+      "percent": 4.2
+     },
+     "checks": {
+      "authorization": "PASS",
+      "semantics": "PASS",
+      "period": "PASS",
+      "snapshot": "PASS",
+      "arithmetic": "PASS",
+      "population": "PASS",
+      "churners": "PASS",
+      "reference": "PASS",
+      "cross_engine": "PASS"
+     },
+     "reasons": [],
+     "status": "VERIFIED",
+     "supersedes": null
+    },
+    "integrity": {
+     "body_sha256": "14520e7a1e53b68463cf5858fb667021515ca7785e2ad97493c46233a8155dce",
+     "alg": "ES256",
+     "signature": "MEUCIBUk8uFLVhiVpApup6FyXMxZAZSwvH9p6mE8VBwWfYhtAiEAumZfb7yabTyc23ROBvS5MQbCuvll40WKOUV6DzGLSfc="
+    }
+   },
+   {
+    "body": {
+     "schema_version": "1.0",
+     "verification_id": "PCA-05F94138ABBF",
+     "issued_at": "2026-12-28T21:36:28+00:00",
+     "claim_type": "rate",
+     "question": "What was the customer churn rate in the Western region during Q3 2026, and why did it increase compared with Q2 2026?",
+     "metric": {
+      "id": "CUSTOMER_CHURN_RATE",
+      "version": "1.0",
+      "contract_sha256": "940630c19eddc8de5260f0dbd306a5c0bb3212db1beef1a9a23cbd35b208292e"
+     },
+     "filters": {
+      "region": "West",
+      "quarter": "2026-Q2"
+     },
+     "data_context": {
+      "release_id": "2026-Q3-R1",
+      "ingest_cutoff_utc": "2026-10-08T06:00:00.000Z",
+      "subscriptions_version": "1",
+      "churn_version": "1",
+      "snapshot_version": "1"
+     },
+     "identity": {
+      "persona": "multi_region_analyst",
+      "authorized_regions": [
+       "Central",
+       "East",
+       "South",
+       "West"
+      ]
+     },
+     "executions": [
+      {
+       "engine": "databricks_sql",
+       "lineage": "governed_snapshot",
+       "eligible": 100000,
+       "churned": 3800,
+       "rate": 0.038,
+       "churned_digest": "eeb810d934ef943a4509ad921f3969918424a65b26026679f1e54807083d55cc",
+       "eligible_digest": "1c3694afa78b0eeb3664b4029b5ac5437dec8fe8155b5d5c4b0b70f20e5ab236",
+       "release_id": "2026-Q3-R1",
+       "quarter": "2026-Q2",
+       "query_hash": "18a0d3355a62f50f00c019e26d50515e20ad0d726184f14105589898c4cc6068",
+       "execution_ref": "01f20306-bbeb-1223-b640-65d156c217d6",
+       "ms": 1261
+      },
+      {
+       "engine": "power_bi_dax",
+       "lineage": "governed_snapshot",
+       "eligible": 100000,
+       "churned": 3800,
+       "rate": 0.038,
+       "release_id": "2026-Q3-R1",
+       "quarter": "2026-Q2",
+       "query_hash": "050baaf5df1a0e3f75cd2697da546b87e5ec215270e4a2d49e5bb3cce51834f2",
+       "execution_ref": "8bc2d1f3-d418-48a9-b205-9ce963931b77",
+       "ms": 2200
+      },
+      {
+       "engine": "fabric_tsql",
+       "lineage": "raw_gaps_and_islands",
+       "eligible": 100000,
+       "churned": 3800,
+       "rate": 0.038,
+       "churned_digest": "eeb810d934ef943a4509ad921f3969918424a65b26026679f1e54807083d55cc",
+       "eligible_digest": "1c3694afa78b0eeb3664b4029b5ac5437dec8fe8155b5d5c4b0b70f20e5ab236",
+       "release_id": "2026-Q3-R1",
+       "quarter": "2026-Q2",
+       "query_hash": "b631a831e5ddbd274b3e70d6e1d1b5c9a5e694f08671ac1cb9d27b42296836c3",
+       "ms": 3344
+      }
+     ],
+     "reference_sha256": "5bef41a6367170beef7053ae9558d929184e6a23a7a0db8d32730f089da39acc",
+     "result": {
+      "eligible": 100000,
+      "churned": 3800,
+      "percent": 3.8
+     },
+     "checks": {
+      "authorization": "PASS",
+      "semantics": "PASS",
+      "period": "PASS",
+      "snapshot": "PASS",
+      "arithmetic": "PASS",
+      "population": "PASS",
+      "churners": "PASS",
+      "reference": "PASS",
+      "cross_engine": "PASS"
+     },
+     "reasons": [],
+     "status": "VERIFIED",
+     "supersedes": null
+    },
+    "integrity": {
+     "body_sha256": "a27baae839378646109d8a2fd4c68767c138eae4812211b01497de59e776a6cc",
+     "alg": "ES256",
+     "signature": "MEUCIQDVPVVe4BzNSIqjB4/0TfAaRTtIms8SE2jJQ3WzphZuwAIgMKTntlfcETJ9DhDY+CZD1yt0+vWn1OEqHMPMxCe9XDs="
+    }
+   }
+  ]
+ },
+ "denied": {
+  "status": "ACCESS DENIED",
+  "claims": null,
+  "answer": "You are not authorized for this request.",
+  "removed_sentences": null,
+  "intent": {
+   "region": "East",
+   "quarter": "2026-Q3",
+   "compare_to": null,
+   "asks_why": false,
+   "calendar": "calendar",
+   "clarify": null
+  },
+  "ms": 2021,
+  "tokens": 169,
+  "evidence": [
+   {
+    "body": {
+     "schema_version": "1.0",
+     "verification_id": "PCA-A343AB27117B",
+     "issued_at": "2026-12-28T21:36:35+00:00",
+     "claim_type": "rate",
+     "question": "What was East churn in Q3 2026?",
+     "metric": {
+      "id": "CUSTOMER_CHURN_RATE",
+      "version": "1.0",
+      "contract_sha256": "940630c19eddc8de5260f0dbd306a5c0bb3212db1beef1a9a23cbd35b208292e"
+     },
+     "filters": {
+      "region": "East",
+      "quarter": "2026-Q3"
+     },
+     "data_context": {
+      "release_id": "2026-Q3-R1",
+      "ingest_cutoff_utc": "2026-10-08T06:00:00.000Z",
+      "subscriptions_version": "1",
+      "churn_version": "1",
+      "snapshot_version": "1"
+     },
+     "identity": {
+      "persona": "west_only_viewer",
+      "authorized_regions": [
+       "West"
+      ]
+     },
+     "executions": [],
+     "reference_sha256": null,
+     "result": null,
+     "checks": {
+      "authorization": "FAIL",
+      "semantics": "NOT CHECKED",
+      "period": "NOT CHECKED",
+      "snapshot": "NOT CHECKED",
+      "arithmetic": "NOT CHECKED",
+      "population": "NOT CHECKED",
+      "churners": "NOT CHECKED",
+      "reference": "NOT CHECKED",
+      "cross_engine": "NOT CHECKED"
+     },
+     "reasons": [
+      "The caller is not authorized for the requested scope."
+     ],
+     "status": "ACCESS DENIED",
+     "supersedes": null
+    },
+    "integrity": {
+     "body_sha256": "265484d640aba74118b80ba946228073ec1ace8681334c3c8c692e87e21ae51f",
+     "alg": "ES256",
+     "signature": "MEUCIQCRVLrr6jt7Ykggb4r0NyBnwbSkPo4dH2/9t4215qk2cwIgcBxAwvmYtPjTxPMfpc5GapMxWkP1mBd7P3JQBUy4Lyc="
+    }
+   }
+  ]
+ },
+ "fiscal": {
+  "status": "INSUFFICIENT EVIDENCE",
+  "claims": null,
+  "answer": "Contract v1.0 covers UTC calendar quarters only. Please name a region and a calendar quarter.",
+  "removed_sentences": null,
+  "intent": {
+   "region": "West",
+   "quarter": "FY26-Q3",
+   "compare_to": null,
+   "asks_why": false,
+   "calendar": "fiscal",
+   "clarify": null
+  },
+  "ms": 1097,
+  "tokens": 170,
+  "evidence": []
+ },
+ "ambiguous": {
+  "status": "INSUFFICIENT EVIDENCE",
+  "claims": null,
+  "answer": "Which year and region are you referring to?",
+  "removed_sentences": null,
+  "intent": {
+   "region": null,
+   "quarter": "Q3",
+   "compare_to": null,
+   "asks_why": false,
+   "calendar": "calendar",
+   "clarify": "Which year and region are you referring to?"
+  },
+  "ms": 1513,
+  "tokens": 171,
+  "evidence": []
+ }
+}

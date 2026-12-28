@@ -1,0 +1,51 @@
+{
+  "seed": 20261001,
+  "r0_cutoff_utc": "2026-10-02T06:00:00",
+  "r1_cutoff_utc": "2026-10-08T06:00:00",
+  "tables": {
+    "dim_customer": {
+      "rows": 412271,
+      "sha256": "f15c1bf9b6ab93b29f1b897c07d5e7ec6864ba772da341d8755119c35382f23e"
+    },
+    "dim_region_alias": {
+      "rows": 9,
+      "sha256": "68217d3419e08316e448f1d7c8a4115d3f89114b0152151a304caa285b1b5559"
+    },
+    "dim_quarter": {
+      "rows": 8,
+      "sha256": "ef4471f45a12598310ec73695266d5672ed3c8c0a6ff58cfc3512be3f3111b76"
+    },
+    "customer_region_history": {
+      "rows": 426031,
+      "sha256": "be83a40c6b79422d9c347653542c6c1135bd915f35f296b51ee17e8121eb5ff3"
+    },
+    "fact_subscriptions": {
+      "rows": 476196,
+      "sha256": "8037b536f617a9c2187cd6c2d92ec9f0cf186291c7324442f353cb7128b167ed"
+    },
+    "fact_subscriptions_r0": {
+      "rows": 476196,
+      "sha256": "4b2b27afae1bdb8ffc94357914e01e8745f8e1e3d667078f963334598b7152f2"
+    },
+    "fact_churn": {
+      "rows": 98711,
+      "sha256": "0f38b8f47c5d2a2f2308ba65082e4a6962ed0d4eac3d9c4ef4f7fd3590131bd7"
+    },
+    "fact_churn_r0": {
+      "rows": 98611,
+      "sha256": "9b9e05ffc17157590e3f00c343ffc6b0801deebb44c69a9c4d557898f4e6f707"
+    },
+    "fact_network_incidents": {
+      "rows": 4886,
+      "sha256": "4757cd4fdac8a7636770df543ca88fbc9b8fa2f2736d688bbbd09a740e6c4826"
+    },
+    "fact_customer_complaints": {
+      "rows": 122148,
+      "sha256": "985e9cbb039273e01488022dcd6f7e0180322b56ceab351756b4c4b80d3db5bd"
+    },
+    "fact_promotion_expirations": {
+      "rows": 195918,
+      "sha256": "e96fc067c9cfee8eedc9b08fed49c2396133a5f016ac39fd9990543918a123a8"
+    }
+  }
+}

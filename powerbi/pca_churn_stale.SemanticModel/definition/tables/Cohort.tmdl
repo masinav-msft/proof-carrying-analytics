@@ -1,0 +1,73 @@
+/// Governed churn cohort, one row per eligible customer and quarter
+table Cohort
+
+	/// Customers active at quarter start (contract v1.0 population)
+	measure 'Eligible Customers' = DISTINCTCOUNT(Cohort[Customer Id])
+		formatString: #,0
+
+	/// Eligible customers who lost every subscription during the quarter, counted once
+	measure 'Churned Customers' = CALCULATE([Eligible Customers], Cohort[Is Churned] = 1) + 0
+		formatString: #,0
+
+	/// CUSTOMER_CHURN_RATE v1.0. The only approved churn rate.
+	measure 'Customer Churn Rate' = DIVIDE([Churned Customers], [Eligible Customers])
+		formatString: 0.00%
+
+	/// Percentage-point change against the previous calendar quarter
+	measure 'Churn Rate Change (pp)' =
+			VAR q = SELECTEDVALUE('Calendar Quarter'[Quarter])
+			VAR p = CALCULATE(MAX('Calendar Quarter'[Quarter]), REMOVEFILTERS('Calendar Quarter'), 'Calendar Quarter'[Quarter] < q)
+			VAR prev = CALCULATE([Customer Churn Rate], REMOVEFILTERS('Calendar Quarter'), 'Calendar Quarter'[Quarter] = p)
+			RETURN IF(NOT ISBLANK(prev), ([Customer Churn Rate] - prev) * 100)
+		formatString: 0.00
+
+	/// Data release behind the rows in the current filter context
+	measure 'Release In Use' = MAX(Cohort[Release Id])
+
+
+	column 'Customer Id'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: customer_id
+
+
+	column Quarter
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: quarter_id
+
+
+	column Region
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: region_at_start
+
+
+	column Plan
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: plan_at_start
+
+
+	column 'Is Churned'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: is_churned
+
+	/// Approved data release
+	column 'Release Id'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: release_id
+
+	partition Cohort = entity
+		mode: directLake
+		source
+			entityName: customer_quarter_snapshot_r0
+			schemaName: pca_gov
+			expressionSource: 'DirectLake - UC mirror'

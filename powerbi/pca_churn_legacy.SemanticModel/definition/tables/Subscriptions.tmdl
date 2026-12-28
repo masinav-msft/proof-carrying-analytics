@@ -1,0 +1,35 @@
+
+table Subscriptions
+
+
+
+	column 'Customer Id'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: customer_id
+
+
+	column Plan
+		dataType: string
+		summarizeBy: none
+		sourceColumn: plan_name
+
+
+	column Start
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: start_ts
+
+
+	column End
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: end_ts
+
+	partition Subscriptions = entity
+		mode: directLake
+		source
+			entityName: fact_subscriptions
+			schemaName: pca_lab
+			expressionSource: 'DirectLake - UC mirror'

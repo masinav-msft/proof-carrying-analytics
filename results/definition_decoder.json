@@ -1,0 +1,65 @@
+{
+ "rows": [
+  {
+   "definition": "contract v1.0",
+   "numerator": 4200,
+   "denominator": 100000,
+   "percent": 4.2
+  },
+  {
+   "definition": "all churn events in the quarter (duplicates kept)",
+   "numerator": 4619,
+   "denominator": 100000,
+   "percent": 4.619
+  },
+  {
+   "definition": "distinct churners, no opening-cohort filter",
+   "numerator": 4500,
+   "denominator": 100000,
+   "percent": 4.5
+  },
+  {
+   "definition": "contract numerator, closing population",
+   "numerator": 4200,
+   "denominator": 96552,
+   "percent": 4.35
+  },
+  {
+   "definition": "distinct churners over closing population (legacy report)",
+   "numerator": 4500,
+   "denominator": 96552,
+   "percent": 4.6607
+  },
+  {
+   "definition": "stale release R0",
+   "numerator": 4100,
+   "denominator": 100000,
+   "percent": 4.1
+  },
+  {
+   "definition": "any subscription line ended",
+   "numerator": 5597,
+   "denominator": 100000,
+   "percent": 5.597
+  },
+  {
+   "definition": "fiscal Q3 (Jan-Mar 2026)",
+   "numerator": 3652,
+   "denominator": 98650,
+   "percent": 3.702
+  },
+  {
+   "definition": "region taken at the churn event, opening cohort of any region",
+   "numerator": 4200,
+   "denominator": 100000,
+   "percent": 4.2
+  },
+  {
+   "definition": "midnight boundary included (<= Oct 1)",
+   "numerator": 4225,
+   "denominator": 100000,
+   "percent": 4.225
+  }
+ ],
+ "wrong_ids_in_matching_count": 40
+}

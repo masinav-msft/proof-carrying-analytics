@@ -1,0 +1,9 @@
+__pycache__/
+.pytest_cache/
+.hypothesis/
+data/out/
+config.local.json
+*.docx
+.scratch/
+*.pfx
+.env

@@ -1,0 +1,19 @@
+relationship r1
+	fromColumn: Cohort.Region
+	toColumn: Region.Region
+
+relationship r2
+	fromColumn: Cohort.Plan
+	toColumn: Plan.Plan
+
+relationship r3
+	fromColumn: Cohort.Quarter
+	toColumn: 'Calendar Quarter'.Quarter
+
+relationship r4
+	fromColumn: 'Signal Evidence'.Region
+	toColumn: Region.Region
+
+relationship r5
+	fromColumn: 'Signal Evidence'.Quarter
+	toColumn: 'Calendar Quarter'.Quarter

@@ -1,0 +1,7 @@
+relationship r1
+	fromColumn: 'Churn Events'.'Customer Id'
+	toColumn: Customer.'Customer Id'
+
+relationship r2
+	fromColumn: Subscriptions.'Customer Id'
+	toColumn: Customer.'Customer Id'

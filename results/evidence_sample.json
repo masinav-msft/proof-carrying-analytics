@@ -1,0 +1,100 @@
+{
+  "body": {
+    "schema_version": "1.0",
+    "verification_id": "PCA-6301E8CBA346",
+    "issued_at": "2026-12-28T21:03:07+00:00",
+    "claim_type": "rate",
+    "question": "What was Western region churn in Q3 2026?",
+    "metric": {
+      "id": "CUSTOMER_CHURN_RATE",
+      "version": "1.0",
+      "contract_sha256": "940630c19eddc8de5260f0dbd306a5c0bb3212db1beef1a9a23cbd35b208292e"
+    },
+    "filters": {
+      "region": "West",
+      "quarter": "2026-Q3"
+    },
+    "data_context": {
+      "release_id": "2026-Q3-R1",
+      "ingest_cutoff_utc": "2026-10-08T06:00:00.000Z",
+      "subscriptions_version": "1",
+      "churn_version": "1",
+      "snapshot_version": "1"
+    },
+    "identity": {
+      "persona": "multi_region_analyst",
+      "authorized_regions": [
+        "Central",
+        "East",
+        "South",
+        "West"
+      ]
+    },
+    "executions": [
+      {
+        "engine": "databricks_sql",
+        "lineage": "governed_snapshot",
+        "eligible": 100000,
+        "churned": 4200,
+        "rate": 0.042,
+        "churned_digest": "17b5e37409d5a881bc2c823f544b02d00f8bf5b74500caf0c936ac3b50b0c8aa",
+        "eligible_digest": "6c837f7628fcc1f59ae914538810e8b7ef5795a5ac1b16c6d1a5f978e61ff6a6",
+        "release_id": "2026-Q3-R1",
+        "quarter": "2026-Q3",
+        "query_hash": "18a0d3355a62f50f00c019e26d50515e20ad0d726184f14105589898c4cc6068",
+        "execution_ref": "01f20302-0e4c-1d02-83f0-28166e4689e2",
+        "ms": 806
+      },
+      {
+        "engine": "power_bi_dax",
+        "lineage": "governed_snapshot",
+        "eligible": 100000,
+        "churned": 4200,
+        "rate": 0.042,
+        "release_id": "2026-Q3-R1",
+        "quarter": "2026-Q3",
+        "query_hash": "de3d483e3b89be706ed9f56bbeecc4f8951cec6a7bf157b77b414b96a7513822",
+        "execution_ref": "8b099d59-7ae6-44bf-903d-9160d8ba4e64",
+        "ms": 4654
+      },
+      {
+        "engine": "fabric_tsql",
+        "lineage": "raw_gaps_and_islands",
+        "eligible": 100000,
+        "churned": 4200,
+        "rate": 0.042,
+        "churned_digest": "17b5e37409d5a881bc2c823f544b02d00f8bf5b74500caf0c936ac3b50b0c8aa",
+        "eligible_digest": "6c837f7628fcc1f59ae914538810e8b7ef5795a5ac1b16c6d1a5f978e61ff6a6",
+        "release_id": "2026-Q3-R1",
+        "quarter": "2026-Q3",
+        "query_hash": "b631a831e5ddbd274b3e70d6e1d1b5c9a5e694f08671ac1cb9d27b42296836c3",
+        "ms": 6260
+      }
+    ],
+    "reference_sha256": "5bef41a6367170beef7053ae9558d929184e6a23a7a0db8d32730f089da39acc",
+    "result": {
+      "eligible": 100000,
+      "churned": 4200,
+      "percent": 4.2
+    },
+    "checks": {
+      "authorization": "PASS",
+      "semantics": "PASS",
+      "period": "PASS",
+      "snapshot": "PASS",
+      "arithmetic": "PASS",
+      "population": "PASS",
+      "churners": "PASS",
+      "reference": "PASS",
+      "cross_engine": "PASS"
+    },
+    "reasons": [],
+    "status": "VERIFIED",
+    "supersedes": null
+  },
+  "integrity": {
+    "body_sha256": "2a23ebf38548dc9c54fe31113fcf8351e56c9497020f6d15822045fc72d5eb9f",
+    "alg": "ES256",
+    "signature": "MEQCICkBiBNEOg5a45eo4OANGhSxBX12t0Q/jZ3cwUkLEkUXAiAAiP3MLDZA9DpK6zXUfxRR87G8f46kWbLIGF1KT9WbqA=="
+  }
+}

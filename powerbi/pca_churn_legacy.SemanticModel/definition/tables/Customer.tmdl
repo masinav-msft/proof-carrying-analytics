@@ -1,0 +1,29 @@
+
+table Customer
+
+
+
+	column 'Customer Id'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: customer_id
+
+
+	column Region
+		dataType: string
+		summarizeBy: none
+		sourceColumn: current_region
+
+
+	column Segment
+		dataType: string
+		summarizeBy: none
+		sourceColumn: segment
+
+	partition Customer = entity
+		mode: directLake
+		source
+			entityName: dim_customer
+			schemaName: pca_lab
+			expressionSource: 'DirectLake - UC mirror'

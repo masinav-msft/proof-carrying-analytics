@@ -1,0 +1,43 @@
+{
+ "multi_region": {
+  "all_regions_2026Q3": {
+   "eligible": "318830",
+   "churned": "12250",
+   "regions": "Central,East,South,West"
+  },
+  "east_2026Q3": {
+   "eligible": "83074",
+   "churned": "2752",
+   "regions": ""
+  },
+  "bypass_base_table": {
+   "n": "2442151"
+  }
+ },
+ "west_only": {
+  "all_regions_2026Q3": {
+   "eligible": "100000",
+   "churned": "4200",
+   "regions": "West"
+  },
+  "east_2026Q3": {
+   "eligible": "0",
+   "churned": "0",
+   "regions": ""
+  },
+  "bypass_base_table": {
+   "error": "[INSUFFICIENT_PERMISSIONS] Insufficient privileges:"
+  }
+ },
+ "unauthorized": {
+  "all_regions_2026Q3": {
+   "error": "[INSUFFICIENT_PERMISSIONS] Insufficient privileges:"
+  },
+  "east_2026Q3": {
+   "error": "[INSUFFICIENT_PERMISSIONS] Insufficient privileges:"
+  },
+  "bypass_base_table": {
+   "error": "[INSUFFICIENT_PERMISSIONS] Insufficient privileges:"
+  }
+ }
+}

@@ -1,0 +1,69 @@
+{
+  "body": {
+    "schema_version": "1.0",
+    "verification_id": "PCA-E42623DB667B",
+    "issued_at": "2026-12-28T21:03:15+00:00",
+    "claim_type": "rate",
+    "question": "What was Western region churn in Q3 2026?",
+    "metric": {
+      "id": "CUSTOMER_CHURN_RATE",
+      "version": "1.0",
+      "contract_sha256": "940630c19eddc8de5260f0dbd306a5c0bb3212db1beef1a9a23cbd35b208292e"
+    },
+    "filters": {
+      "region": "West",
+      "quarter": "2026-Q3"
+    },
+    "data_context": {
+      "release_id": "2026-Q3-R0",
+      "snapshot_version": "0"
+    },
+    "identity": {
+      "persona": "multi_region_analyst",
+      "authorized_regions": [
+        "Central",
+        "East",
+        "South",
+        "West"
+      ]
+    },
+    "executions": [
+      {
+        "engine": "databricks_sql",
+        "lineage": "governed_snapshot",
+        "eligible": 100000,
+        "churned": 4100,
+        "rate": 0.041,
+        "release_id": "2026-Q3-R0",
+        "quarter": "2026-Q3"
+      }
+    ],
+    "reference_sha256": "6c04904d492cfa8dd621d07091c57376e56df77b1f59e66fe97917b9c35cca0e",
+    "result": {
+      "eligible": 100000,
+      "churned": 4100,
+      "percent": 4.1
+    },
+    "checks": {
+      "authorization": "PASS",
+      "semantics": "PASS",
+      "period": "PASS",
+      "snapshot": "PASS",
+      "arithmetic": "PASS",
+      "population": "PASS",
+      "churners": "PASS",
+      "reference": "PASS",
+      "cross_engine": "NOT CHECKED"
+    },
+    "reasons": [
+      "Engines agree but share one lineage, so agreement is not independent confirmation."
+    ],
+    "status": "VERIFIED",
+    "supersedes": null
+  },
+  "integrity": {
+    "body_sha256": "a0b203b03cc3fcbfd8ae0861ea6586f024a3705a929e4b729a5759017086b506",
+    "alg": "ES256",
+    "signature": "MEUCIQCIC6VRTGtHYr6vP+gVWSgZoMq9OZrFhV6yfBMyULGDrAIgGQNJscdHG/clsyaIr+SH67ArbjVRc0vMvCDK++9HBjI="
+  }
+}

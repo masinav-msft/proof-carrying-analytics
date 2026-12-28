@@ -1,0 +1,5 @@
+expression 'DirectLake - UC mirror' =
+		let
+			Source = AzureStorage.DataLake("https://onelake.dfs.fabric.microsoft.com/<workspace-id>/<mirrored-catalog-id>", [HierarchicalNavigation=true])
+		in
+			Source

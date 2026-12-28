@@ -1,0 +1,226 @@
+{
+ "Central|2024-Q4": {
+  "eligible": 56120,
+  "churned": 2117,
+  "rate": 0.03772273699215966,
+  "eligible_digest": "15a20558e6d4c6c973bb781d69a7b6da43a019a3ed69a36cb55632aa81393395",
+  "churned_digest": "2240491b331eed2973e9f55b79b1daf1f4ba13336a2810185f6e11180afe33ae"
+ },
+ "Central|2025-Q1": {
+  "eligible": 56932,
+  "churned": 2139,
+  "rate": 0.03757113749736528,
+  "eligible_digest": "8c2d6415726f77e47df2a8304489ba61eae117179d19054c6646cd9bd9bb6e0a",
+  "churned_digest": "1f8e6bcc38a2c7584a47288d22faf000cb16f085cc30a4d2f795e87a0b4df774"
+ },
+ "Central|2025-Q2": {
+  "eligible": 57742,
+  "churned": 2185,
+  "rate": 0.03784073984274878,
+  "eligible_digest": "8434c1e4285f7a0ad0035dea43f6d17eac7513be32170ae37a3894c0f84757fb",
+  "churned_digest": "baca913bc26da5319d828f5a87bb25d2dbfbdb85294ec3b53a6b76f0b26382ee"
+ },
+ "Central|2025-Q3": {
+  "eligible": 58554,
+  "churned": 2250,
+  "rate": 0.0384260682446972,
+  "eligible_digest": "e7342b7fd623bafcb27736af4a71f5de0c1ef48d534a74dec39e62b4e619c1ec",
+  "churned_digest": "72a8ade8dc6b50b9544241e42acb6fe3484423f876cf2380a362a3aec1adf9d6"
+ },
+ "Central|2025-Q4": {
+  "eligible": 59366,
+  "churned": 2218,
+  "rate": 0.037361452683354106,
+  "eligible_digest": "20875bfe988dcc28dc0bf2d1a848bcd54c8715680b7725ce5289ba3f5578d408",
+  "churned_digest": "34e62db033140281e396de27a3b7bae325ba5a94923459ad509850a82568d45d"
+ },
+ "Central|2026-Q1": {
+  "eligible": 60176,
+  "churned": 2173,
+  "rate": 0.03611074182398298,
+  "eligible_digest": "0fbbae3fa3f3d04f1290bccc3b8b8b9210c77bc52eb0ad172dda4a629a625b01",
+  "churned_digest": "c785ad4be2ccb8c347773c595db9dc4a473c33fa96b6fefee48d59e7d9092344"
+ },
+ "Central|2026-Q2": {
+  "eligible": 60988,
+  "churned": 2265,
+  "rate": 0.037138453466255654,
+  "eligible_digest": "67cc5c776a1f5ef252d0a859426f8a0dbf361e290db5b2acfa1089c02f7e2685",
+  "churned_digest": "796e9cf994c494e67606b1ea5e715b047e0ff49d1ed1f1e46ed70363f4aa47b5"
+ },
+ "Central|2026-Q3": {
+  "eligible": 61800,
+  "churned": 2259,
+  "rate": 0.036553398058252425,
+  "eligible_digest": "7bfef98b764580f3051236b4c66a94f836e1abecf374f3de058ac2bff88bd1ce",
+  "churned_digest": "fb6640e9635748bf58b0fd03ca03638bda7842a85f3b056743bfc58e8f1fad68"
+ },
+ "East|2024-Q4": {
+  "eligible": 75440,
+  "churned": 2483,
+  "rate": 0.0329135737009544,
+  "eligible_digest": "4571b8dbfd1aeabfb5a415fb9352eae0c3d7bc433ecc41d842ccdd71f6dd3f57",
+  "churned_digest": "a41d66d1f5b4ba4379b0446ba5746e540411f021ef973018668a0f076664115a"
+ },
+ "East|2025-Q1": {
+  "eligible": 76531,
+  "churned": 2513,
+  "rate": 0.03283636696240739,
+  "eligible_digest": "6047a49840d9321d6540d2498e3996c974895a79596be9231235a66b4994e364",
+  "churned_digest": "fab403f7feb120348f81935c38f3d63f8167ed3b7da2b5d856196ea135583cd5"
+ },
+ "East|2025-Q2": {
+  "eligible": 77621,
+  "churned": 2701,
+  "rate": 0.03479728424008967,
+  "eligible_digest": "fff74dd6c287c723c3c2a90595158daf4277931e45b1fe9fdea89144db5ca0a6",
+  "churned_digest": "5d9e92a6aa0d908ca6c87750bb9715696b14e0beaa15fac47ce933245ac3fa4c"
+ },
+ "East|2025-Q3": {
+  "eligible": 78713,
+  "churned": 2607,
+  "rate": 0.033120323199471495,
+  "eligible_digest": "c1a60cc95254f6f18d021724605883f5ba4130f5adf62d52a3757ff3a5cae267",
+  "churned_digest": "c2321ffdc05e268651b6aa40117ea83642f47f2631632bae4cbc3dd3c3711480"
+ },
+ "East|2025-Q4": {
+  "eligible": 79803,
+  "churned": 2705,
+  "rate": 0.0338959688232272,
+  "eligible_digest": "cf6649f6b57fea727c6c2e07b81f2b9a249c080b726518bb3c91631b4c298351",
+  "churned_digest": "e3c5b1ce18279ac1530e99305ae7cc431c4dbe2d336c855619971fc6165d230b"
+ },
+ "East|2026-Q1": {
+  "eligible": 80893,
+  "churned": 2651,
+  "rate": 0.03277168605441756,
+  "eligible_digest": "f1c119934e8b2137140056d3908cbcd2224d9a4037bac57745e4ce12136d8b88",
+  "churned_digest": "57c017aa1c1ea4cc694c89392947987ccf1c4252fc7fc13ec2dc17ecebc3bc1b"
+ },
+ "East|2026-Q2": {
+  "eligible": 81983,
+  "churned": 2639,
+  "rate": 0.032189600282985495,
+  "eligible_digest": "6b0be9e36cb3bdcc8730855d0582b5e223e5bf4e611d364b1ed5809839cdd033",
+  "churned_digest": "9bfb22af00f01605036544c4b6aa675a3631360cb0599190ea404985cf2667ea"
+ },
+ "East|2026-Q3": {
+  "eligible": 83074,
+  "churned": 2752,
+  "rate": 0.03312709150877531,
+  "eligible_digest": "9ce674b48bb4e795e3db134f9e66714d06696366c12d8a80929257cbff506f9e",
+  "churned_digest": "f5cb6dd2559f5bd324b9ed83361368996ce6ccc6a824597c83092bd58bf10f16"
+ },
+ "South|2024-Q4": {
+  "eligible": 67160,
+  "churned": 2789,
+  "rate": 0.0415276950565813,
+  "eligible_digest": "07456cd6b0bf63d423faeac2f17f8e046edeb994d3e9a294655444cd62effc5c",
+  "churned_digest": "7972bc9b340d522e41b9f90d5c334172de0e2855c9eda3a56d3a22562cacbf59"
+ },
+ "South|2025-Q1": {
+  "eligible": 68131,
+  "churned": 2964,
+  "rate": 0.04350442529832235,
+  "eligible_digest": "6c61785eb50e541d79042c04ea72c9a7a35ebd418ea251764cd67e4b711b7501",
+  "churned_digest": "c5380a8db44217c89f3120b64bd73f203a7b45f955c5ddc71db960d4d421fcb5"
+ },
+ "South|2025-Q2": {
+  "eligible": 69102,
+  "churned": 2923,
+  "rate": 0.04229978871812683,
+  "eligible_digest": "3c4d789c53d4f00a12714eca1e06325865aa27c6868b6351a1f6f9e48b6ab7ca",
+  "churned_digest": "8388adc9be58264046d6201eb9440989269dd8c3ead6fb687eb16a0f1915dd2f"
+ },
+ "South|2025-Q3": {
+  "eligible": 70073,
+  "churned": 2836,
+  "rate": 0.04047207911749176,
+  "eligible_digest": "3265e5facee7921ca1555811a0ab6f3b759416c111c6a6fffd5a73968c80b32a",
+  "churned_digest": "1d015cfbf0a154863e9d8bf5ab21fd0477501976b3bcbc2e90247b6e863b7132"
+ },
+ "South|2025-Q4": {
+  "eligible": 71043,
+  "churned": 3004,
+  "rate": 0.04228425038357051,
+  "eligible_digest": "3e94307db1eed8b090a661249d3b08190dd5311569fc5cf045a4f436abd4a981",
+  "churned_digest": "b26a7e4d6f3d6b1dbc17bf5490c90ba6a40235ebea7097579a86ee318dfe46b0"
+ },
+ "South|2026-Q1": {
+  "eligible": 72014,
+  "churned": 2921,
+  "rate": 0.04056155747493543,
+  "eligible_digest": "02392ad5908a5a1372b2f7bec57e2b9a3bf6ad816ae7f2efc48b171a82b1dcbd",
+  "churned_digest": "0cf6e08085941899c5cc9635499edbc7b3fcda28ffcffe1b1e2ec4d6e0af8097"
+ },
+ "South|2026-Q2": {
+  "eligible": 72986,
+  "churned": 3077,
+  "rate": 0.04215877017510208,
+  "eligible_digest": "b402445d515adc771bbf64d3eabe033f2091a845a253a63eb44f28567135db02",
+  "churned_digest": "154907d89e4f8cc412f0e204f8e27c9941098cd71d22c98c6d191ac64bd7e1ea"
+ },
+ "South|2026-Q3": {
+  "eligible": 73956,
+  "churned": 3039,
+  "rate": 0.04109200064903456,
+  "eligible_digest": "fa1c8eaf9169ed9a43e0c875e53ed4ac2a9bb6420a64b69befd335f826f69d97",
+  "churned_digest": "ed74256c9f21efb39ff7149846d6bcd4199a28dc6b68a96e39b218880f9bfd10"
+ },
+ "West|2024-Q4": {
+  "eligible": 92000,
+  "churned": 3486,
+  "rate": 0.03789130434782609,
+  "eligible_digest": "940c36058c885e18c794bb779b39a5ee983c3d0565408e09b54094abbdf63e99",
+  "churned_digest": "e670153f4fb3e93352d51ca1f87eb9d0d1a9e2103be39d30a90a1f2096d4a51c"
+ },
+ "West|2025-Q1": {
+  "eligible": 93330,
+  "churned": 3617,
+  "rate": 0.038754955534126216,
+  "eligible_digest": "f4d54359f33fa1495fdf5273386da7794ff8b74f37076514fbfa6e2c91d48071",
+  "churned_digest": "c8e5d7e47ef624f9cd3fbbbf4816f6c4e0e0b36f958bb4db85a972a6e17e86e0"
+ },
+ "West|2025-Q2": {
+  "eligible": 94660,
+  "churned": 3420,
+  "rate": 0.03612930488062539,
+  "eligible_digest": "fa53c8d701181b7a1a311ef6bcdbf470de6cd2d0b84095691fa6ffa202a2ce8c",
+  "churned_digest": "fc032215ceaf58415f8ed7f89242426f6e91b1bd9518c1a0ee0f25eb5544fdf5"
+ },
+ "West|2025-Q3": {
+  "eligible": 95990,
+  "churned": 3596,
+  "rate": 0.03746223564954683,
+  "eligible_digest": "f6997f4452f6825bc2310e4e71eef3b731c1da50d3055091ac8e677744b217f2",
+  "churned_digest": "33c4674a592e3df9077bd5090137304fac96cc87892b2e1356ddd9b1083c42d7"
+ },
+ "West|2025-Q4": {
+  "eligible": 97320,
+  "churned": 3534,
+  "rate": 0.03631319358816276,
+  "eligible_digest": "12e250604b2192c8ed1e923dfb6646476d54119e7c22a0607562dfb8ad814494",
+  "churned_digest": "6d0b04078280d06a6d879a684bcddf2f24df4ba78b6d22503f1fce5611a05444"
+ },
+ "West|2026-Q1": {
+  "eligible": 98650,
+  "churned": 3652,
+  "rate": 0.03701976685250887,
+  "eligible_digest": "539426379fe314bd597917a47fc2a60cee66712e153125fff8f89806c814daa9",
+  "churned_digest": "03538e77dfe727e371ec45383c3213f55676cddc9f9473e21fd2be9c1fe8fab7"
+ },
+ "West|2026-Q2": {
+  "eligible": 100000,
+  "churned": 3800,
+  "rate": 0.038,
+  "eligible_digest": "1c3694afa78b0eeb3664b4029b5ac5437dec8fe8155b5d5c4b0b70f20e5ab236",
+  "churned_digest": "eeb810d934ef943a4509ad921f3969918424a65b26026679f1e54807083d55cc"
+ },
+ "West|2026-Q3": {
+  "eligible": 100000,
+  "churned": 4100,
+  "rate": 0.041,
+  "eligible_digest": "6c837f7628fcc1f59ae914538810e8b7ef5795a5ac1b16c6d1a5f978e61ff6a6",
+  "churned_digest": "a66c037f0a036ff28204421772a0e8a38193537298fa3aec1be0aa895a11de0b"
+ }
+}

@@ -1,0 +1,79 @@
+/// Associations between signals and churn. Association is not causation.
+table 'Signal Evidence'
+
+	/// Events recorded for the signal
+	measure 'Signal Events' = SUM('Signal Evidence'[Event Count])
+		formatString: #,0
+
+	/// Churners per 1,000 customer-days after exposure. Valid for one region, quarter and signal.
+	measure 'Exposed Churners per 1000 Days' = SELECTEDVALUE('Signal Evidence'[Exposed Rate])
+		formatString: 0.000
+
+	/// Churners per 1,000 customer-days without exposure. Valid for one region, quarter and signal.
+	measure 'Unexposed Churners per 1000 Days' = SELECTEDVALUE('Signal Evidence'[Unexposed Rate])
+		formatString: 0.000
+
+
+	column Quarter
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: quarter_id
+
+
+	column Region
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: region_name
+
+	/// PROMOTION_EXPIRY, COMPLAINT or NETWORK_INCIDENT
+	column Signal
+		dataType: string
+		summarizeBy: none
+		sourceColumn: signal
+
+	/// Events in the quarter
+	column 'Event Count'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: event_count
+
+	/// Eligible customers exposed before any churn
+	column 'Exposed Customers'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: exposed_customers
+
+	/// Exposed customers who churned
+	column 'Exposed Churned'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: exposed_churned
+
+
+	column 'Unexposed Churned'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: unexposed_churned
+
+
+	column 'Exposed Rate'
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: exposed_rate_per_1000_days
+
+
+	column 'Unexposed Rate'
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: unexposed_rate_per_1000_days
+
+	partition 'Signal Evidence' = entity
+		mode: directLake
+		source
+			entityName: churn_signal_evidence
+			schemaName: pca_gov
+			expressionSource: 'DirectLake - UC mirror'

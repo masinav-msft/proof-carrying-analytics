@@ -1,0 +1,47 @@
+
+table 'Churn Events'
+
+	/// Distinct customers with a churn event in the period
+	measure 'Lost Customers' = DISTINCTCOUNTNOBLANK('Churn Events'[Customer Id])
+		formatString: #,0
+
+	/// Customers with a live subscription at the end of the period
+	measure 'Customer Base' =
+			VAR e = MAX('Calendar Quarter'[Next Quarter Start])
+			RETURN CALCULATE(DISTINCTCOUNT(Subscriptions[Customer Id]), REMOVEFILTERS('Calendar Quarter'),
+				Subscriptions[Start] < e, Subscriptions[End] >= e || ISBLANK(Subscriptions[End]))
+		formatString: #,0
+
+	/// Churn percentage used in the monthly business review
+	measure 'Churn %' = 
+			VAR s = MIN('Calendar Quarter'[Quarter Start])
+			VAR e = MAX('Calendar Quarter'[Next Quarter Start])
+			VAR lost = CALCULATE([Lost Customers], 'Churn Events'[Event Time] >= s, 'Churn Events'[Event Time] < e)
+			RETURN DIVIDE(lost, [Customer Base])
+		formatString: 0.00%
+
+
+	column 'Customer Id'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: customer_id
+
+
+	column 'Event Time'
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: event_ts
+
+
+	column Reason
+		dataType: string
+		summarizeBy: none
+		sourceColumn: reason_code
+
+	partition 'Churn Events' = entity
+		mode: directLake
+		source
+			entityName: fact_churn
+			schemaName: pca_lab
+			expressionSource: 'DirectLake - UC mirror'

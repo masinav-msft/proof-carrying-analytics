@@ -1,0 +1,10 @@
+/// Legacy churn report model, before the shared contract
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+
+ref table 'Churn Events'
+ref table 'Subscriptions'
+ref table 'Customer'
+ref table 'Calendar Quarter'
