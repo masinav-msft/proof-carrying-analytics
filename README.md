@@ -27,7 +27,7 @@ Our [first post in this series](https://github.com/masinav-msft/Databricks-Blogs
 | :--- | :--- | :--- |
 | 1 | [The Use Case](#the-use-case-one-question-several-tools) | An example question, asked through four tools |
 | 2 | [The Issue](#the-issue-a-missing-definition-not-a-broken-model) | Why capable tools can give different answers |
-| 3 | [The 3-Act Framework](#the-3-act-framework-define-execute-verify) | The reference architecture |
+| 3 | [The 3-Act Framework](#the-3-act-framework-define-execute-verify) | The reference architecture, and what each platform contributes |
 | 4 | [The Agents in Scope](#the-agents-in-scope) | Genie, Fabric Data Agent, Power BI and a custom agent |
 | 5 | [Design Principles and Process](#five-design-principles) | How the work follows published guidance |
 | 6 | [End-to-End Walkthrough](#end-to-end-walkthrough-one-question-four-personas) | Each step, with real product screens |
@@ -71,13 +71,13 @@ To see the effect of a missing definition, we first gave the agents only raw tab
 
 *Example with synthetic data. Genie, given raw tables and no churn definition, chose a reasonable one and explained it.*
 
-Genie did careful work here. It removed duplicate events, pointed out that Finance uses a fiscal calendar, and mentioned that a stricter customer base gives a different rate. It also counted customers who joined and left within the same quarter. Our contract excludes them, but we had not told Genie that.
+Genie removed duplicate events, pointed out that Finance uses a fiscal calendar, and mentioned that a stricter customer base gives a different rate. It also counted customers who joined and left within the same quarter. Our contract excludes them, but we had not told Genie that.
 
 ![Example: Fabric Data Agent answering from raw tables](./docs/images/fabric-agent-baseline-answer.png)
 
 *Example with synthetic data. The Fabric Data Agent, given the same raw tables and no definition, made a different reasonable choice.*
 
-The Fabric Data Agent found the same churned customers and divided by everyone ever assigned to the region. In other runs it read "Q3" as the *fiscal* third quarter, because our data contains both calendars.
+The Fabric Data Agent counted each churned customer once, chose the calendar quarter, and listed how the recorded reasons, complaints and promotions had changed. It used every customer assigned to the region as its base. Our contract uses only customers active at quarter start, but we had not told the agent that. In other runs it used the *fiscal* third quarter, because our data contains both calendars.
 
 > **The core point:** neither agent was broken. Each one filled a gap in the question with a reasonable assumption. The gap was ours.
 
@@ -124,6 +124,23 @@ Each act answers one of the three questions we opened with:
 | **3. Verify** | *Agreement is not proof.* | Can anyone show that the answer is right? | Fabric SQL analytics endpoint, Python reference, evidence records |
 
 **An important boundary:** in this lab, only the custom agent's answers pass through the verifier before anyone sees them. Genie, the Fabric Data Agent and Power BI use the governed definition, and we compared their answers with the reference afterwards. The verifier does not sit inside those products.
+
+### Where Microsoft Fabric Stands Out
+
+Fabric does two of the most important jobs in this design. It brings governed answers to business users, and it checks those answers independently.
+
+- **It turns shared data into business answers without a copy pipeline.** One mirrored item made the Unity Catalog tables available in OneLake and created a SQL analytics endpoint automatically. We did not build a pipeline or keep a second copy of the data.
+- **One definition serves both reports and AI.** A single Direct Lake semantic model holds the churn measure. Power BI and the Fabric Data Agent both use it, so a report and a conversation start from the same meaning.
+- **It is where the answer gets checked.** The SQL analytics endpoint ran our second calculation, written separately over the raw tables. In our example data, it confirmed the Databricks result for all 32 combinations of region and quarter, down to the individual churned customers.
+- **Its agent can be used beyond Fabric.** Once published, a Fabric Data Agent is also [available as an MCP server](https://learn.microsoft.com/en-us/fabric/data-science/data-agent-mcp-server), so other applications can ask it questions. That is how we ran our repeated tests.
+
+The two platforms are stronger together, and each has a clear role:
+
+| | Azure Databricks | Microsoft Fabric |
+| :--- | :--- | :--- |
+| **Define** | Prepares the data and publishes the governed cohort and metric view | Implements the same contract as a Direct Lake semantic model |
+| **Execute** | Genie answers questions from the metric view | The Fabric Data Agent and Power BI answer from one semantic model |
+| **Verify** | Supplies the result to be checked | Runs the independent calculation over the raw tables |
 
 ### Standing on Earlier Work
 
@@ -221,7 +238,7 @@ On the Databricks side, the definition becomes a Unity Catalog [metric view](htt
 
 *Example from our lab workspace. The governed metric, with descriptions that people and agents can read.*
 
-> **Plan for this:** mirroring [does not support views, or tables with row-level or column-level security policies](https://learn.microsoft.com/en-us/fabric/mirroring/azure-databricks-limitations). Unity Catalog permissions [are not carried over to Fabric](https://learn.microsoft.com/en-us/fabric/mirroring/azure-databricks-security) either, so access must be set up again there.
+> **Plan for this:** mirroring [does not support views, or tables with row-level or column-level security policies](https://learn.microsoft.com/en-us/fabric/mirroring/azure-databricks-limitations). Unity Catalog permissions [are not carried over to Fabric](https://learn.microsoft.com/en-us/fabric/mirroring/azure-databricks-security) either. Fabric has its own controls for this: workspace roles, item permissions and OneLake security. Microsoft documents [how to map Unity Catalog policies to OneLake security](https://learn.microsoft.com/en-us/fabric/mirroring/azure-databricks-tutorial). Check the current status of OneLake security, because parts of it were in preview when we wrote this. We did not test that mapping in the lab.
 
 For that reason we store the governed *cohort* (the group of customers being measured) as a table, with one row per eligible customer per quarter, which both platforms can read. In Fabric, a Direct Lake model implements the same contract in DAX:
 
@@ -466,7 +483,7 @@ Pick one metric that your teams often debate. Write a one-page definition and as
 For organizations that use AI agents across Azure Databricks and Microsoft Fabric, trust is built in layers:
 
 - **Define once.** Write a versioned contract, and implement it as a Unity Catalog metric view and a Direct Lake semantic model.
-- **Execute everywhere.** Let Genie, the Fabric Data Agent, Power BI and custom agents work from one copy of the data and one meaning.
+- **Execute everywhere.** Let Genie, the Fabric Data Agent, Power BI and custom agents work from one copy of the data and one meaning. Fabric extends the value of an existing Databricks estate to business users, without asking anyone to move their data.
 - **Verify independently.** Use a second calculation, a comparison of the actual records and a signed record to move from "the tools agree" to "here is why we trust this answer".
 
 AI agents are getting very good at producing an answer. The next step is being able to show that the answer is right, and to decline when that cannot be shown.
