@@ -2,22 +2,26 @@
 
 **One question. Multiple AI agents. One governed business definition. One independently verified numerical answer.**
 
-A hands-on lab that makes Databricks Genie, a Fabric data agent, Power BI and a custom AI agent give the same churn rate, and proves that the rate is right.
+A hands-on lab that gives Databricks Genie, a Fabric data agent, Power BI and a custom AI agent one shared churn definition, and checks the result independently.
 
 **[Read the article](Proof-Carrying-Analytics-Blueprint.md)**. `README.md` is a copy of it, so the article is the landing page.
 
 ![Architecture](docs/diagrams/3-act-architecture-diagram.svg)
 
-## Results
+## Example results
 
-| Same question, 10 runs per interface | Before | After the contract |
+These numbers show the effect of a shared definition on synthetic data. They are **not** a product comparison: the "before" set-up deliberately leaves out the definition and the guidance that both vendors recommend.
+
+| Example question, 10 runs per interface | Definition not provided | Definition applied |
 |---|---:|---:|
-| Databricks Genie | 0/10 correct | 10/10 |
-| Fabric data agent | 0/10 | 7/10, then 10/10 after one added instruction |
+| Databricks Genie | 0/10 matched the contract | 10/10 |
+| Fabric Data Agent | 0/10 | 7/10, then 10/10 after one added instruction |
 | Power BI semantic model | 0/10 | 10/10 |
 | Custom AI agent | 0/10 | 10/10 |
 
-The three governed misses left out the regional total. None gave a wrong number. In a wider benchmark (100 questions, 1,500 runs), the contract with verification was correct in 94% of runs, against 6% for an agent with SQL access and no contract. All 13 injected faults were detected. The article covers the limits of these numbers.
+The other three "applied" answers were correct by plan but left out the regional total. Charts per interface are in [results/charts/](results/charts). Timings there come from one small shared warehouse with parallel load, so do not read them as product performance.
+
+In a wider test of the custom agent (100 questions, 1,500 runs), 94% of runs matched the reference with the contract and verifier, and 6% matched with SQL access but no definition.
 
 All data is synthetic.
 
@@ -90,6 +94,7 @@ Two result files hold superseded runs on purpose. `core_runs.jsonl` includes the
 - Key Vault signing is included but untested. The lab used a local key.
 - Power BI row-level security, Purview and cost in currency were not tested or measured.
 - Revenue data, FastAPI hosting and OpenTelemetry tracing were left out.
+- The custom endpoint takes the caller's regions as an input. Connect it to your identity system before any real use.
 - One person wrote the SQL, the DAX and the reference. A second reviewer should repeat the work.
 
 ## Clean up

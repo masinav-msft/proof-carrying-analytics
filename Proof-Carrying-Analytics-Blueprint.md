@@ -1,4 +1,4 @@
-![Proof-Carrying Analytics: Blog Cover Banner](./docs/diagrams/blog-cover-banner.png)
+![Proof-Carrying Analytics: verifiable and consistent AI answers across Azure Databricks and Microsoft Fabric](./docs/diagrams/blog-cover-banner.png)
 
 # Proof-Carrying Analytics: Achieving Verifiable and Consistent AI Answers Across Azure Databricks and Microsoft Fabric
 
@@ -6,163 +6,128 @@
 
 ---
 
-When organizations roll out AI agents over their data, the conversation almost always begins with which model to use and how to write the prompt. In practice, business users decide whether to trust an agent on three simpler questions:
+When organizations roll out AI agents over their data, the conversation often begins with which model to use and how to write the prompt. Business users tend to ask three simpler questions:
 
 1. **Do all our tools mean the same thing when they say "churn"?**
-2. **If we ask two different agents, do we get the same number?**
-3. **Can anyone show that the number is right?**
+2. **If we ask two different agents, do we get the same answer?**
+3. **Can anyone show that the answer is right?**
 
-This is our three-act blueprint: **Define → Execute → Verify**.
+This post answers them with a three-act blueprint: **Define → Execute → Verify**.
 
-Our [first post in this series](https://github.com/masinav-msft/Databricks-Blogs), *Unity Catalog Meets OneLake*, connected Azure Databricks and Microsoft Fabric without copying data. That solved *access*. This post takes on what comes next: *trust*.
+Our [first post in this series](https://github.com/masinav-msft/Databricks-Blogs), *Unity Catalog Meets OneLake*, connected Azure Databricks and Microsoft Fabric without copying data. That was about *access*. This one is about *trust*.
 
 > **One question. Multiple AI agents. One governed business definition. One independently verified numerical answer.**
-> *Sharing one copy of the data is not enough. Every agent also has to share one definition, and something independent has to check the result.*
+
+> **Please read this first: everything here is an example.**
+> Contoso Telecom is a fictional company, and all customers, events and figures are synthetic. We built a lab to demonstrate a pattern. It is not a benchmark or a comparison of Databricks and Microsoft products. The "before" set-up deliberately leaves out the guidance that both vendors recommend, so that the effect of adding it is visible. Your results will differ.
 
 ### What You Will Find Here
 
 | | Section | What it covers |
 | :--- | :--- | :--- |
-| 1 | [The Use Case](#the-use-case-one-question-four-answers) | One executive question, asked through four tools |
-| 2 | [The Issue](#the-issue-the-model-is-not-broken-the-definition-is-missing) | Why the answers differ, and why the usual safeguards miss it |
+| 1 | [The Use Case](#the-use-case-one-question-several-tools) | An example question, asked through four tools |
+| 2 | [The Issue](#the-issue-a-missing-definition-not-a-broken-model) | Why capable tools can give different answers |
 | 3 | [The 3-Act Framework](#the-3-act-framework-define-execute-verify) | The reference architecture |
 | 4 | [The Agents in Scope](#the-agents-in-scope) | Genie, Fabric Data Agent, Power BI and a custom agent |
-| 5 | [Design Principles and Process](#five-design-principles-behind-this-reference-implementation) | How the work follows industry guidance |
-| 6 | [End-to-End Walkthrough](#end-to-end-walkthrough-one-business-question-four-personas) | Every step, with real product screens |
-| 7 | [Measured Results](#measured-results-before-and-after) | Before and after, across 1,500 benchmark runs |
-| 8 | [Governance and Limits](#governance-security--limitations-reference) | What is enforced where, and what we did not prove |
-| 9 | [Best Practices for the Industry](#best-practices-for-the-industry) | Ten practices to apply anywhere |
+| 5 | [Design Principles and Process](#five-design-principles) | How the work follows published guidance |
+| 6 | [End-to-End Walkthrough](#end-to-end-walkthrough-one-question-four-personas) | Each step, with real product screens |
+| 7 | [What We Observed](#what-we-observed-in-the-lab) | Example results, and how to read them |
+| 8 | [Governance and Limits](#governance-security-and-limitations) | What is enforced where, and what we did not prove |
+| 9 | [Best Practices for the Industry](#best-practices-for-the-industry) | Ten practices you can apply anywhere |
 | 10 | [Conclusion](#conclusion-better-together-on-one-definition) | What to take away |
 
 ---
 
-## The Use Case: One Question, Four Answers
+## The Use Case: One Question, Several Tools
 
-Imagine a Monday leadership meeting at **Contoso Telecom**. Someone asks:
+Picture a leadership meeting at our fictional company, **Contoso Telecom**. Someone asks:
 
 > *"What was the customer churn rate in the Western region during Q3 2026, and why did it increase compared with Q2 2026?"*
 
-Four people open four tools. Databricks Genie says **4.50%**. The Fabric Data Agent says **3.90%**. The Power BI report says **4.66%**. The company's own AI agent says **3.58%**. The rest of the meeting is about whose number is right.
+Several people look it up, each in the tool they know best. They come back with different numbers, and the rest of the meeting is about whose number to use.
 
-We built that situation in a live Azure Databricks workspace and a live Microsoft Fabric workspace, and asked each tool the question ten times. The right answer was **4.20%**. Across 40 runs, no tool gave it.
+In this example, Contoso's data engineers work in Azure Databricks, and its business teams use Microsoft Fabric and Power BI. Both groups have AI agents, and both answer questions about churn. It is a sensible set-up, as long as everyone means the same thing by "churn".
 
-Contoso Telecom has 412,271 customers, four regions and three plans. Its data engineers work in Azure Databricks. Its business teams use Microsoft Fabric and Power BI. Both groups now have AI agents, and both answer questions about churn.
-
-Many companies look like this. It is a sensible set-up, until two tools answer the same question differently.
-
-Churn is a good test because it sounds simple and is not. The data includes what real churn data includes:
+Churn makes a good example because it sounds simple and is not. Our synthetic data includes situations that real churn data often has:
 
 - customers with two lines who cancel only one
 - customers who leave, come back and leave again
-- customers who move region halfway through the quarter
+- customers who move region during the quarter
 - the same event delivered twice
-- cancellations that arrive a week late
+- cancellations that arrive late
 - cancellations at exactly midnight on the first day of a quarter
 
-Each one forces a decision. If nobody writes the decision down, every tool makes its own.
+Each one needs a decision. If nobody writes the decision down, every tool has to make its own.
 
-**What success looks like:** all four interfaces give the same rate, someone can check it without trusting any of them, and when it cannot be checked the system says so.
-
-> **About the data:** Contoso Telecom is fictional and all data is synthetic. We built it so that the correct answer is exactly 4.20% and common mistakes give other believable numbers. The agent answers were not staged. Code, queries and raw logs are in this repository. See the [lab guide](./LAB-GUIDE.md).
+**What success looks like:** every interface gives the same rate, someone can check it independently, and when it cannot be checked the system says so.
 
 ---
 
-## The Issue: The Model Is Not Broken, the Definition Is Missing
+## The Issue: A Missing Definition, Not a Broken Model
 
-Here is Genie answering from raw tables, with no shared definition:
+To see the effect of a missing definition, we first gave the agents only raw tables, with no business rules. Neither vendor recommends this set-up. We used it as a starting point.
 
-![Genie answering 4.50% from raw tables](./docs/images/genie-baseline.png)
+![Example: Databricks Genie answering from raw tables](./docs/images/genie-baseline.png)
 
-*Databricks Genie over raw tables: a well-reasoned answer to a slightly different question.*
+*Example with synthetic data. Genie, given raw tables and no churn definition, chose a reasonable one and explained it.*
 
-This is good work. Genie removed duplicate events, noticed that Finance uses a fiscal calendar, and mentioned further down that a stricter base gives a different rate. But the headline is 4.50%, because it counted 300 customers who joined *and* left within the quarter. Nobody had told it whether they count.
+Genie did careful work here. It removed duplicate events, pointed out that Finance uses a fiscal calendar, and mentioned that a stricter customer base gives a different rate. It also counted customers who joined and left within the same quarter. Our contract excludes them, but we had not told Genie that.
 
-Now the Fabric Data Agent over the same tables:
+![Example: Fabric Data Agent answering from raw tables](./docs/images/fabric-agent-baseline-answer.png)
 
-![Fabric Data Agent answering 3.58% from raw tables](./docs/images/fabric-agent-baseline-answer.png)
+*Example with synthetic data. The Fabric Data Agent, given the same raw tables and no definition, made a different reasonable choice.*
 
-*The Fabric Data Agent over the same tables. It divided by every customer ever assigned to the region.*
+The Fabric Data Agent found the same churned customers and divided by everyone ever assigned to the region. In other runs it read "Q3" as the *fiscal* third quarter, because our data contains both calendars.
 
-It found the same 4,500 churned customers and divided them by 125,770, which includes people who left years ago. In all ten logged runs it read "Q3 2026" as *fiscal* Q3, January to March. Several of those answers never mentioned it. Three said churn had not gone up at all.
+> **The core point:** neither agent was broken. Each one filled a gap in the question with a reasonable assumption. The gap was ours.
 
-> [!IMPORTANT]
-> Neither agent is broken. Each filled a gap in the question with a reasonable guess. The problem is not the model. It is the missing definition.
+### Worked Example: How Assumptions Change the Number
 
-### Which Guess Gives Which Number
+Every rate below is calculated correctly from the same synthetic data. Only the definition changes.
 
-| Definition used | Churned | Customers | Rate |
+| Example definition | Churned | Customers | Rate |
 |---|---:|---:|---:|
-| **The agreed definition** | **4,200** | **100,000** | **4.20%** |
-| Late cancellations missing (previous data release) | 4,100 | 100,000 | 4.10% |
-| Midnight cancellations on 1 October included | 4,225 | 100,000 | 4.23% |
-| Right churners, divided by *closing* customers | 4,200 | 96,552 | 4.35% |
-| Mid-quarter joiners counted | 4,500 | 100,000 | 4.50% |
-| Duplicate events counted | 4,619 | 100,000 | 4.62% |
-| Joiners counted, closing customers (the old report) | 4,500 | 96,552 | 4.66% |
-| Any cancelled line counts as churn | 5,597 | 100,000 | 5.60% |
-| Fiscal Q3 instead of calendar Q3 | 3,652 | 98,650 | 3.70% |
-| Region taken when the customer left | 4,200 | 100,000 | **4.20%** |
+| **Our contract: active at quarter start, lost every subscription** | **4,200** | **100,000** | **4.20%** |
+| Late-arriving cancellations not yet loaded | 4,100 | 100,000 | 4.10% |
+| Divide by customers at quarter *end* | 4,200 | 96,552 | 4.35% |
+| Count customers who joined and left in the quarter | 4,500 | 100,000 | 4.50% |
+| Count duplicate events | 4,619 | 100,000 | 4.62% |
+| Count any cancelled line as churn | 5,597 | 100,000 | 5.60% |
+| Use fiscal Q3 instead of calendar Q3 | 3,652 | 98,650 | 3.70% |
+| Use the region at the time the customer left | 4,200 | 100,000 | **4.20%** |
 
-Look at the last row. The rate is exactly right, and the answer is wrong: **40 of its 4,200 customers are the wrong people.** They moved into the West during the quarter and then left, and they hide 40 others who moved out and then left. A test that compares only percentages passes it. That row shaped the whole design.
+Look at the last row. The rate is identical to ours, but **40 of its 4,200 customers are different people**: customers who moved into the West and then left, standing in for others who moved out. A test that compares only percentages would pass it. That is why we also compare the customers.
 
-### Why the Usual Safeguards Miss This
+### Why the Usual Safeguards Are Not Enough on Their Own
 
 - **Retrieval** finds the right tables. It does not say which customers count.
-- **Citations** show where a number came from. The 4.50% answer had six sources.
-- **Lineage** shows which columns fed the result. A wrong denominator has perfect lineage.
-- **An AI judge** sees sensible SQL and a sensible answer. To object, it would need the business rule, and the rule is what is missing.
+- **Citations** show where a number came from, not whether the definition fits.
+- **Lineage** shows which columns fed the result. A mismatched denominator has perfectly good lineage.
+- **An AI judge** can review the SQL, but it needs the business rule to object, and here the rule was missing.
+
+All four are useful. They work better once there is a definition to check against.
 
 ---
 
 ## The 3-Act Framework: Define, Execute, Verify
 
-We structured the solution around three acts. Each one answers one of the three questions we opened with:
+Each act answers one of the three questions we opened with:
 
-![Proof-Carrying Analytics: 3-Act Architecture Blueprint with official Azure Databricks, Microsoft Fabric, OneLake, Power BI and Azure OpenAI icons](./docs/diagrams/3-act-architecture-diagram.svg)
+![Reference architecture in three acts: define, execute, verify](./docs/diagrams/3-act-architecture-diagram.png)
 
-<details>
-<summary><b>View Mermaid Architecture Source (with Official Service Icons)</b></summary>
+*Reference architecture. This is a custom pattern built on product features, not an out-of-the-box integration.*
 
-```mermaid
-flowchart TB
-    subgraph ACT1["ACT 1 — DEFINE (1/3): One Definition on Both Platforms"]
-        direction LR
-        C["<b>Shared Semantic Contract</b><br/>CUSTOMER_CHURN_RATE v1.0"]
-        ADB["<img src='https://raw.githubusercontent.com/masinav-msft/Databricks-Blogs/main/images/icons/azure-databricks.svg' width='34'/><br/><b>Azure Databricks</b><br/>(Unity Catalog cohort table<br/>and metric view)"]
-        FAB["<img src='https://raw.githubusercontent.com/masinav-msft/Databricks-Blogs/main/images/icons/microsoft-fabric.svg' width='34'/><br/><b>Microsoft Fabric and OneLake</b><br/>(Direct Lake model,<br/>SQL analytics endpoint)"]
-        C -->|"Implement"| ADB -->|"Mirror"| FAB
-    end
-    subgraph ACT2["ACT 2 — EXECUTE (2/3): Every Interface Uses the Governed Metric"]
-        direction LR
-        G["<img src='https://raw.githubusercontent.com/masinav-msft/Databricks-Blogs/main/images/icons/azure-databricks.svg' width='34'/><br/><b>Databricks Genie</b><br/>(Metric view)"]
-        DA["<img src='https://raw.githubusercontent.com/masinav-msft/Databricks-Blogs/main/images/icons/data-agent.svg' width='34'/><br/><b>Fabric Data Agent</b><br/>(Semantic model)"]
-        PBI["<img src='https://raw.githubusercontent.com/masinav-msft/Databricks-Blogs/main/images/icons/power-bi.svg' width='34'/><br/><b>Power BI</b><br/>(DAX measure)"]
-        CA["<img src='https://raw.githubusercontent.com/masinav-msft/Databricks-Blogs/main/images/icons/azure-openai.svg' width='34'/><br/><b>Custom AI Agent</b><br/>(Fixed metric queries)"]
-    end
-    subgraph ACT3["ACT 3 — VERIFY (3/3): Recalculate, Compare, Publish or Withhold"]
-        direction LR
-        IND["<b>Independent Calculation</b><br/>(T-SQL and Python over raw data)"]
-        CHK["<b>Nine Deterministic Checks</b>"]
-        EV["<b>Signed Evidence Record</b>"]
-        IND -->|"Compare"| CHK -->|"Sign"| EV
-    end
-    ACT1 ==> ACT2
-    ACT2 ==> ACT3
-```
+| Act | Guiding principle | Question answered | Core technologies |
+| :--- | :--- | :--- | :--- |
+| **1. Define** | *Agree what the number means before any agent answers.* | Do all our tools mean the same thing? | Semantic contract, Unity Catalog metric views, mirrored catalog, Direct Lake |
+| **2. Execute** | *Let the model talk, and let code calculate.* | Do different agents give the same answer? | Databricks Genie, Fabric Data Agent, Power BI, Azure OpenAI |
+| **3. Verify** | *Agreement is not proof.* | Can anyone show that the answer is right? | Fabric SQL analytics endpoint, Python reference, evidence records |
 
-</details>
-
-| Act | Pillar | Guiding Principle | Key Question Answered | Core Technologies |
-| :--- | :--- | :--- | :--- | :--- |
-| **Act 1 (1/3)** | **DEFINE** | *Agree what the number means before any agent answers.* | Do all our tools mean the same thing? | Semantic contract, Unity Catalog metric views, Mirrored Catalog, Direct Lake |
-| **Act 2 (2/3)** | **EXECUTE** | *Let the model talk, and let code calculate.* | Do different agents give the same number? | Databricks Genie, Fabric Data Agent, Power BI, Azure OpenAI |
-| **Act 3 (3/3)** | **VERIFY** | *Agreement is not proof.* | Can anyone show that the number is right? | Fabric SQL endpoint, Python reference, evidence records |
-
-If verification fails, the answer is withheld with a reason. The verifier never takes a majority vote, and never swaps in the "right" number. This is a custom pattern built on product features, not an out-of-the-box integration.
+**An important boundary:** in this lab, only the custom agent's answers pass through the verifier before anyone sees them. Genie, the Fabric Data Agent and Power BI use the governed definition, and we compared their answers with the reference afterwards. The verifier does not sit inside those products.
 
 ### Standing on Earlier Work
 
-The idea is not new. The name nods to *proof-carrying code* (Necula, 1997), where a program ships with a proof the host can check. The closest relative we found is [Proof-Carrying Numbers](https://arxiv.org/abs/2509.06902), which ties each number an AI displays to a claim and checks it on screen. That work asks whether the displayed number matches the claim. This lab spends most of its effort one step earlier: is the claim right in the first place?
+The idea is not new. The name nods to *proof-carrying code* (Necula, 1997), where a program ships with a proof that the host can check. The closest recent work we found is [Proof-Carrying Numbers](https://arxiv.org/abs/2509.06902), which ties each number an AI displays to a claim and checks it when it is shown.
 
 We use "proof" loosely. These are bounded checks with evidence attached, not a mathematical guarantee.
 
@@ -170,53 +135,49 @@ We use "proof" loosely. These are bounded checks with evidence attached, not a m
 
 ## The Agents in Scope
 
-Three of the four interfaces are AI agents. The fourth, Power BI, is not. It is included because it is where most people already see the number.
+Three of the four interfaces are AI agents. Power BI is included because many people already get their numbers there.
 
-| | Interface | What it does | Before: what it could see | After: what it can see |
-|---|---|---|---|---|
-| <img src="./docs/icons/databricks.svg" width="26" alt=""> | **Databricks Genie** | Turns questions into SQL | Nine raw tables | One governed metric view and one evidence table |
-| <img src="./docs/icons/data-agent.svg" width="28" alt=""> | **Fabric Data Agent** | Turns questions into SQL or DAX | The same nine tables, through mirroring | One governed semantic model |
-| <img src="./docs/icons/power-bi.svg" width="26" alt=""> | **Power BI semantic model** | Calculates a fixed DAX measure | A typical older "Churn %" measure, written for this lab | The governed measure |
-| <img src="./docs/icons/azure-openai.svg" width="26" alt=""> | **Custom AI agent** | GPT-4.1 mini that calls tools | Free-form SQL on raw tables | Fixed metric queries, and a verifier that can say no |
+| Interface | What it does | Starting point in the lab | After applying the contract |
+| :--- | :--- | :--- | :--- |
+| **Databricks Genie** | Turns questions into SQL | Raw tables, no guidance | Governed metric view, evidence table and short instructions |
+| **Fabric Data Agent** | Turns questions into queries, such as SQL or DAX | The same raw tables, no guidance | Governed semantic model and short instructions |
+| **Power BI semantic model** | Calculates a DAX measure | An example "Churn %" measure we wrote with a different definition | The governed measure |
+| **Custom AI agent** | A model (GPT-4.1 mini) that calls tools | Free-form SQL on raw tables | Fixed metric queries, plus the verifier |
 
-The first two are native product experiences, tested as they are. The custom agent is different: we control its output, so it is the only one that can *withhold* an answer.
-
-The Fabric Data Agent and Power BI use the same semantic model. That makes them two interfaces, not two independent opinions. It matters later.
+The Fabric Data Agent and Power BI use the same semantic model. That makes them two interfaces, not two independent opinions, which matters in Act 3.
 
 ---
 
-## Five Design Principles Behind This Reference Implementation
+## Five Design Principles
 
-1. **Definition before agents:** Write down what the metric means, version it, and give it an owner before configuring anything.
-2. **One copy of the data:** Keep the Delta files where Azure Databricks wrote them, and let Fabric read them through mirroring.
-3. **Give agents less, not more:** Point each agent at governed metrics, not raw tables.
-4. **Independence over agreement:** Check the answer with a separate calculation that does not share the same source table.
-5. **Withholding is a valid answer:** A system that can say "we cannot confirm this" is safer than one that always replies.
+1. **Definition before agents.** Write down what the metric means, version it, and give it an owner.
+2. **One copy of the data.** Keep the Delta files where Azure Databricks wrote them, and let Fabric read them through mirroring.
+3. **Focused context.** Point each agent at governed metrics, not at every raw table.
+4. **Independence over agreement.** Check the answer with a separate calculation that does not use the same source table.
+5. **Withholding is a valid answer.** A system that can say "we cannot confirm this" is safer than one that always replies.
 
-### The Process, Mapped to Industry Guidance
+### The Process, Mapped to Published Guidance
 
-We followed the published guidance from both vendors and organized the work around the four functions of the [NIST AI Risk Management Framework](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/): govern, map, measure and manage. This is our own mapping, not a compliance claim.
+We organized the work around the four functions of the [NIST AI Risk Management Framework](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/). This is our own mapping, not a compliance claim or a NIST endorsement.
 
-| Function | In this project | Where |
+| Function | In this lab | Where |
 | :--- | :--- | :--- |
-| **Govern** | Agree the definition, its version and who approves it | Act 1, Step 1 |
-| **Map** | Understand the data, the traps and what crosses the platform boundary | Act 1, Steps 2 and 3 |
-| **Manage** | Constrain the agents, withhold what fails, keep evidence | Act 2, and Act 3, Steps 2 and 4 |
-| **Measure** | Calculate independently, verify and benchmark | Act 3, Step 1, and the results |
+| **Govern** | Agree the definition, its version and who approves it | Act 1 |
+| **Map** | Understand the data, its edge cases and what crosses the platform boundary | Act 1 |
+| **Measure** | Calculate independently, verify and test repeatedly | Act 3 |
+| **Manage** | Focus the agents, withhold what fails, keep evidence | Acts 2 and 3 |
 
 ---
 
-## End-to-End Walkthrough: One Business Question, Four Personas
+## End-to-End Walkthrough: One Question, Four Personas
 
-Let's follow the churn question through four personas: **Business Owner**, **Data Engineer**, **AI Developer** and **Risk Reviewer**.
+We follow the example question through four personas: **Business Owner**, **Data Engineer**, **AI Developer** and **Risk Reviewer**.
 
----
+### Act 1: Define
 
-### Act 1 — DEFINE: One Meaning on Both Platforms
+#### Step 1: Write the Semantic Contract (Business Owner)
 
-#### Step 1: Write the Semantic Contract (Business Owner Persona)
-
-Before touching an agent, write down what the number means:
+Before configuring an agent, write down what the number means. This is our example contract:
 
 ```yaml
 id: CUSTOMER_CHURN_RATE
@@ -236,34 +197,33 @@ rate:
   empty_denominator: undefined
 ```
 
-*Shortened. See the [full contract](./contracts/customer_churn_rate.v1.0.yaml).*
+*Shortened example. See the [full contract](https://github.com/masinav-msft/proof-carrying-analytics/blob/main/contracts/customer_churn_rate.v1.0.yaml). Your organization may define churn differently, and that is fine. What matters is that the definition is written down and shared.*
 
-The `>=` in the population rule matters. Suppose a subscription ends at exactly 00:00 on 1 July. With `>`, that customer is not in the opening population for Q3. But Q2 ended at the same instant, so they did not leave in Q2 either. They vanish from both quarters. Precise wording exposes gaps like that.
+Small details matter. Suppose a subscription ends at exactly 00:00 on 1 July. If the population rule used `>` instead of `>=`, that customer would not be in the Q3 opening population, and would not have left during Q2 either. They would disappear from both quarters.
 
-#### Step 2: Build Test Data with Known Answers (Data Engineer Persona)
+#### Step 2: Build Test Data with Known Answers (Data Engineer)
 
-The [generator](./data/generate.py) uses a fixed seed, so anyone gets the same data. It creates two **releases**: R0, cut on 2 October, and R1, which adds 100 cancellations that arrived late. Both exist as real Delta table versions, so the earlier one can be replayed.
+Our [data generator](https://github.com/masinav-msft/proof-carrying-analytics/blob/main/data/generate.py) uses a fixed seed, so anyone can recreate the same synthetic data. It produces two example **releases**. The second adds cancellations that arrived late. Both are kept as Delta table versions, so the earlier one can be replayed while its files are retained.
 
-We also wrote 15 tiny customer histories and worked out the answers by hand. For example: *two lines start together and one is cancelled. Eligible: yes. Churned: no.* They run as tests against every implementation.
+We also wrote 15 small customer histories with the expected answer for each. For example: *two lines start together and one is cancelled. Eligible: yes. Churned: no.* These run as automated tests against the Python reference and against portable copies of the two SQL methods.
 
-#### Step 3: Mirror Unity Catalog into Fabric Without a Copy (Data Engineer Persona)
+#### Step 3: Share the Data Without Copying It (Data Engineer)
 
-Databricks writes the Delta files once. Fabric reads them through a [mirrored Unity Catalog](https://learn.microsoft.com/en-us/fabric/mirroring/azure-databricks), which mirrors the metadata and leaves the data where it is.
+Databricks writes the Delta files once. Fabric reads them through a [mirrored Azure Databricks Unity Catalog](https://learn.microsoft.com/en-us/fabric/mirroring/azure-databricks) item, which mirrors the metadata and leaves the data where it is.
 
-![Mirrored Unity Catalog in Fabric](./docs/images/fabric-mirror.png)
+![Example: mirrored Unity Catalog in Fabric](./docs/images/fabric-mirror.png)
 
-*The two Unity Catalog schemas, visible in Fabric without a copy pipeline.*
+*Example from our lab workspace. The two Unity Catalog schemas, visible in Fabric without a copy pipeline.*
 
-On the Databricks side, the definition is a Unity Catalog [metric view](https://learn.microsoft.com/en-us/azure/databricks/uc-semantics/metric-views/):
+On the Databricks side, the definition becomes a Unity Catalog [metric view](https://learn.microsoft.com/en-us/azure/databricks/uc-semantics/metric-views/):
 
-![The governed metric view in Unity Catalog](./docs/images/dbx-metric-view.png)
+![Example: the governed metric view in Unity Catalog](./docs/images/dbx-metric-view.png)
 
-*The governed metric in Catalog Explorer, with descriptions the agents can read.*
+*Example from our lab workspace. The governed metric, with descriptions that people and agents can read.*
 
-> [!WARNING]
-> Microsoft documents that this mirroring [does not support views, or tables with row-level or column-level security](https://learn.microsoft.com/en-us/fabric/mirroring/azure-databricks-limitations). The metric view does not cross over. Neither would a row filter.
+> **Plan for this:** mirroring [does not support views, or tables with row-level or column-level security policies](https://learn.microsoft.com/en-us/fabric/mirroring/azure-databricks-limitations). Unity Catalog permissions [are not carried over to Fabric](https://learn.microsoft.com/en-us/fabric/mirroring/azure-databricks-security) either, so access must be set up again there.
 
-So we store the governed cohort as a *table*, one row per eligible customer per quarter, which both platforms can read. In Fabric, a Direct Lake model implements the same contract in DAX:
+For that reason we store the governed cohort as a *table*, with one row per eligible customer per quarter, which both platforms can read. In Fabric, a Direct Lake model implements the same contract in DAX:
 
 ```dax
 Eligible Customers  = DISTINCTCOUNT ( Cohort[Customer Id] )
@@ -272,285 +232,248 @@ Customer Churn Rate = DIVIDE ( [Churned Customers], [Eligible Customers] )
 Release In Use      = MAX ( Cohort[Release Id] )
 ```
 
-The last measure looks odd in a business model. It lets the verifier ask Power BI *which data it is reading*.
+The last measure is unusual in a business model. It lets the verifier ask Power BI which data release it is reading.
 
-![The deployed Fabric items](./docs/images/fabric-workspace.png)
+![Example: the items deployed in Fabric](./docs/images/fabric-workspace.png)
 
-*Everything we deployed in Fabric: baseline and governed agents, semantic models and the mirrored catalog.*
+*Example from our lab workspace. The items deployed in Fabric, including the versions we used only for testing.*
 
----
+### Act 2: Execute
 
-### Act 2 — EXECUTE: Every Agent Uses the Governed Metric
+#### Step 1: Give Each Agent Focused Context (AI Developer)
 
-#### Step 1: Give Each Agent Less, Not More (AI Developer Persona)
+Both vendors recommend this. Databricks describes metric views as [particularly effective for Genie](https://learn.microsoft.com/en-us/azure/databricks/genie-agents/best-practices), because they pre-define metrics and simplify the data model. Microsoft advises [selecting only what the data agent needs](https://learn.microsoft.com/en-us/fabric/data-science/data-agent-configuration-best-practices), because irrelevant objects increase ambiguity.
 
-Both vendors advise the same thing. Databricks says metric views are [particularly effective for Genie](https://learn.microsoft.com/en-us/azure/databricks/genie-agents/best-practices) because they pre-define metrics and simplify the data model. Microsoft says to [select only what the agent needs](https://learn.microsoft.com/en-us/fabric/data-science/data-agent-configuration-best-practices), because irrelevant objects increase ambiguity.
+We followed that advice and gave both agents the same short instructions: use the approved measure, use calendar quarters, state the counts and the data release, and do not claim a cause.
 
-So Genie went from nine tables to one metric view and one evidence table, and the Fabric agent moved to one semantic model. Both got the same short instructions: use the approved measure, use calendar quarters, state the counts and the release, and never claim a cause.
+![Example: Genie using the governed metric view](./docs/images/genie-governed.png)
 
-![Governed Genie agent answering 4.20%](./docs/images/genie-governed.png)
+*Example with synthetic data. Genie using the governed metric view.*
 
-*Genie on the governed metric view: 4.20%, 4,200 of 100,000.*
+![Example: Fabric Data Agent using the governed semantic model](./docs/images/fabric-agent-governed-answer.png)
 
-![Governed Fabric Data Agent answering 4.20%](./docs/images/fabric-agent-governed-answer.png)
+*Example with synthetic data. The Fabric Data Agent using the governed model, with the same rate, counts and release.*
 
-*The Fabric Data Agent on the governed model: the same rate, counts and release.*
+In the Genie example, the text first contains a mistyped release ID, and Genie then corrects it. The numbers were right throughout. It is a useful reminder that generated text is not the best place for audit identifiers. Keep those in a machine-written record.
 
-Look closely at the Genie answer. It first wrote release `2026-R3-R1`, which does not exist, and then corrected itself. The numbers were right, but the identifier you would need for an audit was briefly made up. Identifiers belong in a machine-written record, not in prose.
+#### Step 2: Add a Custom Agent That Can Withhold (AI Developer)
 
-#### Step 2: Build a Custom Agent That Can Say No (AI Developer Persona)
+The custom agent runs behind an endpoint that we control, so its answer can be checked before anyone sees it:
 
-The two native agents answer whatever they decide to answer. The custom agent runs behind a controlled endpoint, so its output can be checked before anyone sees it:
+![Example request, step by step](./docs/diagrams/request-sequence.png)
 
-![Request sequence](./docs/diagrams/request-sequence.png)
+*Example request with synthetic data. The language model interprets the question and drafts the text. Fixed queries and ordinary code do the rest.*
 
-*The language model understands the question and drafts the text. Ordinary code does everything in between.*
+### Act 3: Verify
 
----
+#### Step 1: Calculate It Again, a Different Way (Risk Reviewer)
 
-### Act 3 — VERIFY: Show That the Number Is Right
-
-#### Step 1: Calculate It Again, a Different Way (Risk Reviewer Persona)
-
-If Databricks and Power BI agree, how much does that prove? Here, less than you might think. Both read the same cohort table. If the table is wrong, they agree perfectly on a wrong answer. So we calculated the metric three ways:
+If Databricks and Power BI agree, what does that show? In this design, less than you might expect, because both read the same governed cohort table. If that table were wrong, they would agree on the same mistake. So we calculated the metric with three methods:
 
 | Calculation | Reads | Method |
 |---|---|---|
-| Databricks SQL, and DAX on top of it | Governed cohort | "No other subscription is active after this one ends" |
-| Fabric T-SQL | Raw subscriptions | Merge overlapping periods, then find where coverage ends |
-| Python reference | Raw history | Replay each customer: +1 on start, −1 on end, watch for zero |
+| Databricks SQL, and DAX on the same table | Governed cohort | Finds the moment when no other subscription is active |
+| Fabric T-SQL | Raw subscriptions | Merges overlapping periods, then finds where coverage ends |
+| Python reference | Raw history | Replays each customer: add one on start, subtract one on end, watch for zero |
 
-The Python reference is the referee. We wrote it from the rules in the contract, not from the SQL.
+The Python reference is calculated once per data release and stored. The verifier compares live results with it.
 
-Where the engine allows it, each result also carries a **digest**: a SHA-256 hash of the sorted customer IDs. Same count but different customers means a different digest. For the West in Q3, Databricks SQL, Fabric T-SQL and Python return the same 4,200, the same 100,000 *and* the same digest. They agree on every single customer.
+Where practical, each result also carries a **digest**, a SHA-256 hash of the sorted customer IDs. The same count with different customers gives a different digest. In our example, all three methods agreed on the count *and* on the individual customers.
 
-> [!TIP]
-> This step caught our own bug. Our first T-SQL version counted 4,971 churned customers instead of 4,100 on release R0. The denominator matched exactly and the SQL looked fine. Two window functions broke ties in a different order, so cancelling an add-on line looked like leaving. Only an independent calculation showed it.
+> **It helped us straight away.** Our own first T-SQL query had a bug: when two lines started at the same moment, cancelling one looked like leaving. The customer total was right and the SQL looked fine. The independent calculation is what showed the error.
 
-#### Step 2: Run Nine Checks, Then Publish or Withhold
+#### Step 2: Check, Then Publish, Qualify or Withhold
 
-Nine checks run before anything is shown:
+The endpoint runs nine checks before it answers:
 
 | Check | Question it answers |
 |---|---|
 | Authorization | May this person see this region? |
 | Semantics | Is this the approved metric and version? |
-| Period | Did every engine use the quarter that was asked for? |
-| Snapshot | Did every engine read the approved release? |
+| Period | Did every engine use the requested quarter? |
+| Snapshot | Did every engine read the approved data release? |
 | Arithmetic | Does the rate equal churned divided by eligible? |
 | Population | Do the eligible customers match the reference? |
 | Churners | Do the churned customers match the reference? |
-| Reference | Did both of those pass? |
-| Cross-engine | Do at least two *independent* calculations agree? |
+| Reference | Did both of those checks pass? |
+| Cross-engine | Do at least two independent calculations agree? |
 
-The result is one of six statuses: `VERIFIED`, `PARTIALLY VERIFIED`, `INCONSISTENT`, `INSUFFICIENT EVIDENCE`, `NOT REPRODUCIBLE` or `ACCESS DENIED`.
+No AI model takes part in the decision. The verifier does not take a majority vote, and it does not replace a number that fails.
 
 #### Step 3: Treat "Why" as a Separate Claim
 
-In this data, network incidents rose 18%, complaints 12% and promotion expirations 15%, just as churn rose. It is tempting to write "churn increased because of network incidents". Looking customer by customer tells a different story:
+A verified rate does not explain itself. To show this, we **planted three signals in the synthetic data**. All three rise in the example quarter, but only one is built to be linked with churn:
 
-| Signal in the West, Q3 | Change in events | Churners per 1,000 customer-days: exposed | Not exposed | Reading |
+| Example signal (planted) | Change in events | Churners per 1,000 customer-days: exposed | Not exposed | What the data supports |
 |---|---:|---:|---:|---|
-| Promotion expiry | +15% | 1.42 | 0.42 | Clear association |
+| Promotion expiry | +15% | 1.42 | 0.42 | An association |
 | Complaint | +12% | 0.50 | 0.47 | No meaningful difference |
 | Network incident | +18% | not recorded | not recorded | Cannot be assessed |
 
-The most dramatic headline has no customer-level evidence at all. So the endpoint returns the rate as `VERIFIED` and the cause as `INSUFFICIENT EVIDENCE`. It can still say *where* churn rose: about 0.35 of the 0.40-point increase came from higher rates within plans, and 0.05 from a shift toward the plan with the highest churn.
+It would be easy to write "churn rose because of network incidents", since they rose the most. In this example there is no customer-level evidence for that. Even promotion expiry shows only an association. So the endpoint reports the rate as `VERIFIED` and the cause as `INSUFFICIENT EVIDENCE`.
 
 #### Step 4: Keep the Evidence
 
-![Evidence anatomy](./docs/diagrams/evidence-anatomy.png)
+![Example evidence record](./docs/diagrams/evidence-anatomy.png)
 
-*A real evidence record from the lab.*
+*Example evidence record from our lab, with synthetic data.*
 
-Every answer gets a signed record of the question, definition, data version, queries and checks. Change 4,200 to 3,900 and the signature no longer validates. A signature shows who signed and that nothing changed since. It says nothing about whether the source data was right.
+The endpoint writes a signed record for each verified figure: the question, definition, data release, queries and checks. If someone edits the record later, the signature no longer validates. A signature shows who signed and that nothing has changed since. It does not show that the source data was right.
 
-When answers disagree, the evidence makes it possible to explain the difference instead of guessing:
+The same evidence helps explain why two answers differ:
 
-![Resolving a discrepancy](./docs/diagrams/discrepancy-resolution.png)
+![Worked example: explaining two different answers](./docs/diagrams/discrepancy-resolution.png)
 
-*From 4.50% to 4.20%. The original answer is kept, and the new record links to it.*
+*Worked example with synthetic data. The original answer is kept, and the new record links to it.*
 
-> **The Ultimate Reveal:**
-> The biggest improvement did not come from a better model, a longer prompt or more data. It came from writing down what the number means and giving every tool the same definition.
+> **The main lesson:** the biggest improvement did not come from a better model or a longer prompt. It came from writing down what the number means and giving every tool the same definition.
 > **Agents can only be as consistent as the definitions we give them.**
 
 ---
 
-## Measured Results: Before and After
+## What We Observed in the Lab
 
-### The Same Question, Ten Times per Interface
+> **How to read these results:** they come from one environment, one metric and synthetic data, in December 2026. They show the effect of a shared definition. They do not rank products, and we did not tune either platform for performance.
 
-![Every answer given to the same question, before and after the shared contract](./docs/diagrams/measured-core-answers.png)
+### The Example Question, Repeated
 
-*Each dot is an answer we actually received. The Power BI rows are DAX queries, not a conversational agent.*
+We asked the example question ten times through each of the four interfaces, 40 runs in total. For Power BI, that means the equivalent DAX query.
 
-| Interface | Before | After | Median time, before → after |
+| Set-up | Runs that matched the contract |
+|---|---:|
+| Before: definition not provided | 0 of 40 |
+| After: shared definition applied | 37 of 40 |
+
+The first row is what you would expect. The interfaces were unlikely to match a definition they had never been given. In the second row, the other three answers were correct by plan but left out the regional total. We added one instruction asking for the total first, and reran that agent ten more times. All ten matched.
+
+### A Wider Test of the Custom Agent
+
+We then asked our custom agent 100 different questions, five times each, in three set-ups with the same model:
+
+- **A:** a short summary of two of the eight quarters, and no tools
+- **B:** SQL access to the raw tables, without the definition
+- **C:** the governed metric only, with verification
+
+![Example results of the wider test](./docs/diagrams/measured-benchmark.png)
+
+*Example results: 1,500 runs of our own custom agent with GPT-4.1 mini on synthetic data. Genie, the Fabric Data Agent and Power BI are not part of this test.*
+
+| | A: summary | B: SQL, definition not given | C: contract and verifier |
 |---|---:|---:|---:|
-| Databricks Genie | 0 of 10 | **10 of 10** | 76 s → 40 s |
-| Fabric Data Agent | 0 of 10 | **7 of 10**, then **10 of 10** with one added instruction | 51 s → 42 s |
-| Power BI semantic model | 0 of 10 | **10 of 10** | 4 s → 4 s |
-| Custom AI agent | 0 of 10 | **10 of 10** | 25 s → 12 s |
+| Matched the reference | 23% | 6% | 94% |
+| No answer, or withheld | 73% | 20% | 6% |
+| Different from the reference | 4% | 75% | 0.4%, all withheld |
 
-We also tried 20 different wordings of the question. Genie gave the right regional rate on 19, the Fabric Data Agent on 19 and the custom agent on 20. The two misses were an omission and a query that returned nothing. Neither was a wrong number.
+*Percentages are rounded.*
 
-### A Hundred Questions, 1,500 Runs
+These set-ups are not equal by design. A had no data for most quarters, and usually said so. B was never told the definition, so most of its differences are different assumptions, not faulty SQL. The useful comparison is what changes when the definition is added.
 
-One question proves little. So we ran 100 different questions, five times each, in three set-ups with the same model:
+C was not perfect. It declined 28 questions that it could have answered, mostly because our tool description did not mention that it also returns customer counts. That was our omission.
 
-- **A:** the model gets a correct summary of two quarters, and no tools.
-- **B:** the model can query the raw tables with SQL and cites its sources.
-- **C:** the model can only call the governed metric, and the result is verified.
+### Testing the Checks
 
-![Benchmark results](./docs/diagrams/measured-benchmark.png)
+We introduced 13 example faults, one at a time, to see whether the checks would respond. They included a mismatched denominator, duplicate events, an outdated model, a fiscal quarter, an edited evidence record and an unsupported cause. All 13 were detected. We wrote both the faults and the checks, so this shows that the checks work as designed. It is not a detection rate for problems nobody has thought of.
 
-*Outcomes of 1,500 runs with GPT-4.1 mini.*
+Two of them are worth sharing:
 
-| | A: summary | B: SQL tool | C: contract and verifier |
-|---|---:|---:|---:|
-| Correct | 23% | 6% | **94%** |
-| Wrong | 4% | 75% | 0.4%, all withheld |
-| Median time | 1.1 s | 16.5 s | 4.2 s |
-| Mean tokens | 315 | 6,556 | 718 |
+- **Two tools, one shared mistake.** We gave SQL and DAX the same incorrect rule. They agreed with each other, and only the independent reference showed the problem.
+- **A silent change of scope.** We queried as a test identity that may see only the West. A question about all regions returned a West-only figure, and a question about the East returned zero, not "access denied". The filter was doing its job, but a reader could misunderstand the result. So the endpoint checks the scope first and says plainly when access is denied.
 
-**Tools without a definition were the worst option.** B was slower, used about nine times the tokens of C, and was wrong three times out of four, with citations.
-
-**The verifier published no wrong answers.** C produced two, and both were withheld. Two is a tiny sample, so do not read it as an error rate.
-
-**C was not perfect.** It declined 28 questions it could have answered, mostly "how many customers were active". The tool returned that count, but its description did not say so, and the model believed the description.
-
-To avoid marking our own homework, C's verifier used the Fabric T-SQL calculation, and scoring used the separate Python reference.
-
-### What It Costs in Time
-
-![Latency](./docs/diagrams/measured-latency.png)
-
-*Interfaces ran in parallel against one small serverless warehouse, so treat these as indicative.*
-
-All three AI agents got faster, probably because they stop exploring and write simpler queries. The independent check added about 3 seconds in the benchmark, the first time each region and quarter was needed. We have no currency figure, because billing data had not arrived when we finished.
-
-### Trying to Break It
-
-We injected thirteen faults, one at a time. "Live" means a real query ran on Databricks or Fabric with the fault present. "Record" means we altered a copy of a real result.
-
-| # | Fault | Type | What happened |
-|---|---|---|---|
-| 1 | Closing customers as denominator (4.35%) | Live | Rejected: 3,448 customers short |
-| 2 | Duplicate events counted (4.62%) | Live | Rejected: 419 too many |
-| 3 | Stale Power BI model (4.10%) | Live | Rejected: old data release |
-| 4 | Two users with different permissions | Live | Rejected: 100,000 against 318,830 customers |
-| 5 | Fiscal quarter used (3.70%) | Live | Rejected: wrong period |
-| 6 | Unapproved metric version | Record | Rejected |
-| 7 | Text says 4.60%, counts say 4.20% | Record | Rejected: arithmetic fails |
-| 8 | Late data arrives after publication | Live | Old answer superseded and linked, not overwritten |
-| 9 | "Caused by network incidents" added | Record | Sentence removed, rate kept |
-| 10 | Evidence edited after signing | Record | Signature rejected |
-| 11 | Requested table version not available | Live | `NOT REPRODUCIBLE`, no substitution |
-| 12 | SQL and DAX share the same wrong rule (4.50%) | Live | Rejected by the reference |
-| 13 | Right rate, 40 wrong customers (4.20%) | Live | Rejected by the digest |
-
-All 13 were caught. We wrote both the faults and the checks, so this shows that the checks work as designed. It is not a detection rate for faults nobody has thought of.
-
-**Fault 12 deserves a second look.** Databricks and Power BI agreed on 4,500 customers. If your rule is "two platforms agree, so publish", you publish a wrong number with high confidence.
-
-**So does fault 4.** We signed in with a West-only identity. Asking for all regions returned 4.20%, silently covering only the West. Asking for *East* returned zero customers: not "denied", just zero. An agent would happily report that there are no customers in the East. So the endpoint checks permission first, and says `ACCESS DENIED` with no numbers.
+The [lab guide](https://github.com/masinav-msft/proof-carrying-analytics/blob/main/LAB-GUIDE.md) links to every run, including the ones that did not go to plan.
 
 ---
 
-## Governance, Security & Limitations Reference
+## Governance, Security and Limitations
 
-### What Stays Where and Who Governs What?
+### What Is Enforced Where
 
-| Layer | What Lives Here | Identity | What Is Enforced |
-| :--- | :--- | :--- | :--- |
-| **Semantic contract** | Metric rules, version, aliases | Business owner approves | An unapproved version is rejected |
-| **Azure Databricks Unity Catalog** | Raw tables, governed cohort, metric view | Microsoft Entra ID | `USE SCHEMA`, `SELECT`, and `EXTERNAL USE SCHEMA` for mirroring |
-| **Microsoft Fabric** | Mirrored catalog, semantic models, SQL endpoint | Microsoft Entra ID | Fabric roles and permissions. **Unity Catalog row and column policies do not carry over** |
-| **AI agents** | Instructions and selected sources | The calling user | Only governed objects are selected |
-| **Controlled endpoint** | Verifier and evidence | The calling user's authorized regions | Permission is checked first. A denied request returns no numbers |
+| Layer | What lives here | What to know |
+| :--- | :--- | :--- |
+| **Semantic contract** | Metric rules, version, aliases | A business owner should approve it. The endpoint rejects other versions |
+| **Unity Catalog** | Raw tables, governed cohort, metric view | Privileges apply in Databricks. Mirroring also needs `EXTERNAL USE SCHEMA` |
+| **Microsoft Fabric** | Mirrored catalog, semantic model, SQL analytics endpoint | Unity Catalog permissions do not carry over, and the mirroring connection's credential [is used for all data queries](https://learn.microsoft.com/en-us/fabric/mirroring/azure-databricks-security). Set access with Fabric's permission model |
+| **AI agents** | Instructions and selected sources | Instructions guide an agent. They are not a security control |
+| **Custom endpoint** | Verifier and evidence | Checks the region scope it is given. In the lab we supplied that scope ourselves. A production version must take it from your identity system |
 
-### Key Limitations to Keep in Mind (As of December 2026)
+### What This Does Not Prove
 
-- **It cannot detect wrong source data.** If a cancellation was never recorded, every calculation misses it.
-- **The independence is limited.** Three methods, but one person wrote them all and played every persona, including the business owner. A misreading of the contract could be repeated three times.
-- **It governs only its own output.** It cannot stop someone reading a different number in a separate chat.
-- **The wording check is simple.** It matches phrases and percentages, and a cleverly worded causal claim will get past it.
-- **It is one metric on synthetic data.** A stronger model might do better in set-up B, though a better guess at an unwritten rule is still a guess.
-- **Some things were not tested:** Power BI row-level security, Microsoft Purview, and signing with Azure Key Vault, which tenant policy blocked. The lab signs with a local key.
-
-### What We Learned the Hard Way
-
-- **An API disappeared.** The Fabric Data Agent's Assistants-style endpoint returned `410 Gone`. We moved to its MCP endpoint, which works well but does not return the generated query.
-- **Our first Fabric baseline was unfair.** We had configured its data source incorrectly through the API, and noticed only when the portal showed a warning. We fixed it and reran. It scored 0 of 10 both times, and both sets are in the repository.
-- **Our scoring was wrong too.** We used a language model to read numbers out of answers, and twice it picked up one plan's 4.02% as the regional rate. We found that by reading the answers.
-- **Simple statistics misled us.** Our first analysis showed that customers who *complained* churned about half as often. It was an illusion: someone who leaves in week one has little time to complain. Measuring per customer-day fixed it.
-- **We expected stale data and did not get it.** 16 seconds after we published a new release in Databricks, Fabric already had it. That is one observation, not a guarantee.
+- **It cannot detect wrong source data.** If an event was never recorded, every calculation misses it.
+- **Our independence was limited.** One person played every persona in this lab. In production, different people should own the definition and the reference calculation.
+- **It covers only its own output.** It does not govern answers given in a separate Genie, Fabric or Power BI session.
+- **The wording check is simple.** It looks for phrases and percentages, and can miss a carefully worded claim.
+- **It is one metric on synthetic data.** Test the pattern on your own metrics before relying on it.
+- **Some things were not tested:** Power BI row-level security, Microsoft Purview, cost, and signing with Azure Key Vault. The lab signs with a local key, which is not suitable for production.
 
 ### Feature Status
 
-| Component | Status, December 2026 |
+| Component | Status when we checked, December 2026 |
 |---|---|
 | [Fabric Data Agent](https://learn.microsoft.com/en-us/fabric/data-science/concept-data-agent) | Generally available. We used the standard runtime |
+| [Mirrored Azure Databricks Unity Catalog](https://learn.microsoft.com/en-us/fabric/mirroring/azure-databricks) | Generally available |
 | [Genie Agents API](https://learn.microsoft.com/en-us/azure/databricks/ai-bi/release-notes/2026) | Create, read, update and delete are generally available |
-| Metric views, mirrored Unity Catalog, Direct Lake | Product features. Check current documentation for status and limits |
-| Contract, verifier, evidence record, controlled endpoint | **Custom code**, in the repository |
+| Unity Catalog metric views, Direct Lake | Product features. See the current documentation for status and limits |
+| Contract, verifier, evidence record, custom endpoint | **Our own sample code.** Not a Microsoft or Databricks product, and not supported as one |
+
+Features change quickly, so please check the current documentation before you build.
 
 ---
 
 ## Best Practices for the Industry
 
-These ten come from what worked and what failed here. Where a vendor or standards body gives the same advice, we link to it.
+These ten practices are our recommendations, based on this lab. Where a vendor or a standards body gives similar advice, we link to it.
 
 ### Define
 
-1. **Write the definition before you build the agent.** Cover who counts, what counts, when, and what happens at the edges. In this lab it was the cheapest step and gave the biggest improvement.
-2. **Version the definition and name an owner.** A changed definition is a new version, never a quiet edit. The business approves the meaning, and engineers implement it.
-3. **Say which calendar.** "Q3" meant January to March to one agent and July to September to another. If fiscal and calendar quarters both exist, the agent must state which one it used.
+1. **Write the definition before you build the agent.** Cover who counts, what counts, when, and what happens at the edges.
+2. **Version the definition and name an owner.** A changed definition is a new version, never a quiet edit.
+3. **Say which calendar.** If fiscal and calendar quarters both exist, the answer should state which one it used.
 
-### Constrain
+### Execute
 
-4. **Give agents governed metrics, not raw tables.** [Databricks](https://learn.microsoft.com/en-us/azure/databricks/genie-agents/best-practices) and [Microsoft](https://learn.microsoft.com/en-us/fabric/data-science/data-agent-configuration-best-practices) both recommend a small, focused set of objects. Here, raw access was right 6% of the time and governed access 94%.
-5. **Let the model talk, and let code calculate.** Language models are good at understanding a question and explaining a result. The arithmetic belongs in tested, repeatable queries.
+4. **Give agents governed metrics and focused context.** Both [Databricks](https://learn.microsoft.com/en-us/azure/databricks/genie-agents/best-practices) and [Microsoft](https://learn.microsoft.com/en-us/fabric/data-science/data-agent-configuration-best-practices) recommend a small, well-described set of objects.
+5. **Let the model talk, and let code calculate.** Language models are good at interpreting a question and explaining a result. Put the arithmetic in tested, repeatable queries.
 
 ### Verify
 
-6. **Do not mistake agreement for proof.** Two tools reading the same table are one source. Have a different person write a second calculation, from the raw data.
-7. **Compare members, not just totals.** A matching percentage can hide the wrong customers. Compare a hash of the IDs.
-8. **Treat "what" and "why" as separate claims.** A correct rate does not validate its explanation. Unless you have causal evidence, say "associated with" and stop there.
+6. **Do not mistake agreement for proof.** Two tools reading the same table are one source. For metrics that matter, have a different person write a second calculation from the raw data.
+7. **Compare members, not just totals.** A matching percentage can hide different customers.
+8. **Treat "what" and "why" as separate claims.** Without causal evidence, say "associated with" and stop there.
 
 ### Operate
 
-9. **Attach evidence to every answer.** Record the definition, data release, queries and checks. NIST describes high-integrity information as something that ["can be verified and authenticated, has a clear chain of custody"](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf). Test permissions on each platform separately, because they do not travel with the data.
-10. **Let the system say "I can't confirm that".** Count a withheld answer as a success when the alternative is a wrong one. Then benchmark regularly with many questions, repeated runs and published failures.
+9. **Keep evidence for important answers.** Record the definition, data release, queries and checks. NIST describes high-integrity information as something that ["can be verified and authenticated, has a clear chain of custody"](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf).
+10. **Test permissions on each platform, and let the system decline.** Access rules do not always travel with the data, and "we cannot confirm this" is better than a confident guess.
 
 ### When to Publish, Qualify or Withhold
 
 | Decision | When |
 |---|---|
-| **Publish** | Definition, period, release and permissions match, and an independent calculation agrees on the count *and* the customers |
+| **Publish** | Definition, period, release and permissions match, and an independent calculation agrees on the count and the customers |
 | **Qualify** | The number is verified but the explanation is not. Say both |
-| **Withhold** | Engines disagree, the data version is gone, or the reader is not authorized. Say why |
+| **Withhold** | Results disagree, the data version is no longer available, or the reader is not authorized. Say why |
 
-### Where to Start on Monday
+### Where to Start
 
-Pick the one metric your teams argue about most. Write a one-page definition and get a business owner to approve it. Point one agent at it and ask the same question ten times, before and after. You will know within a day whether you have this problem.
+Pick one metric that your teams often debate. Write a one-page definition and ask a business owner to approve it. Then ask one agent the same question several times, with and without that definition, and compare the answers.
 
 ---
 
 ## Conclusion: Better Together on One Definition
 
-For organizations running AI agents on both Azure Databricks and Microsoft Fabric, trust is built in layers:
+For organizations that use AI agents across Azure Databricks and Microsoft Fabric, trust is built in layers:
 
-- **Define once:** A versioned contract, implemented as a Unity Catalog metric view and a Direct Lake semantic model, took correct answers from 0 of 40 runs to 37 of 40. One added instruction closed the gap.
-- **Execute everywhere:** Mirroring lets Genie, the Fabric Data Agent, Power BI and custom agents work from one copy of the data and one meaning.
-- **Verify independently:** A second calculation, a comparison of the actual customers and a signed record turn "the tools agree" into "the answer is right, and here is why".
+- **Define once.** Write a versioned contract, and implement it as a Unity Catalog metric view and a Direct Lake semantic model.
+- **Execute everywhere.** Let Genie, the Fabric Data Agent, Power BI and custom agents work from one copy of the data and one meaning.
+- **Verify independently.** Use a second calculation, a comparison of the actual records and a signed record to move from "the tools agree" to "here is why we trust this answer".
 
-AI agents are getting very good at producing an answer. The harder and more valuable skill is showing that the answer is right, and declining when it cannot be shown.
+AI agents are getting very good at producing an answer. The next step is being able to show that the answer is right, and to decline when that cannot be shown.
 
 > **One question. Multiple AI agents. One governed business definition. One independently verified numerical answer.**
 
-**Try it yourself:** the [lab guide](./LAB-GUIDE.md) has every script, query, test and raw run log. The tests need no cloud account.
+**Try it yourself:** the [lab guide](https://github.com/masinav-msft/proof-carrying-analytics/blob/main/LAB-GUIDE.md) has the scripts, queries, tests and run logs. The tests need no cloud account.
 
 ---
 
-*Synthetic data. Results come from one environment in December 2026 and are not a product benchmark. Product names and icons belong to their owners.*
+### About This Post
+
+*Contoso Telecom is fictional, and all data is synthetic. Results come from one lab environment in December 2026 and will vary. This post is a community example. It is not official product documentation, a benchmark, or legal or compliance advice, and it does not imply endorsement by Microsoft, Databricks or NIST. The sample code is provided as is, without warranty. The lab and this article were prepared with the help of AI tools. Product names, logos and icons are trademarks of their respective owners and are used only to identify the products.*

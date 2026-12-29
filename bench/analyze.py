@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]; RES, OUT = ROOT / "results", ROOT / 
 load = lambda f: [json.loads(l) for l in (RES / f).read_text(encoding="utf-8").splitlines()]
 INK, MUT, BAD, WARN, OK, GRID = "#1f2933", "#616e7c", "#c8553d", "#b8bfc6", "#1a7f5a", "#e4e7eb"
 plt.rcParams.update({"font.family": "Segoe UI", "font.size": 11, "text.color": INK, "axes.labelcolor": INK, "xtick.color": MUT, "ytick.color": INK, "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": GRID})
+(RES / "charts").mkdir(exist_ok=True)
 def pct(v, p): s = sorted(v); return s[min(len(s) - 1, int(p * len(s)))]
 
 core = [r for r in load("core_runs.jsonl") if not (r["interface"] == "Fabric data agent" and r["condition"] == "baseline")] + load("fabric_baseline_v2_runs.jsonl")
@@ -46,18 +47,18 @@ for ax, c, t in zip(axs, ("baseline", "governed"), ("Before: raw tables or legac
         ax.text(4.98, y + .1, f"{k['correct']}/{k['runs']}", ha="right", fontsize=13, fontweight="bold", color=OK if k["correct"] >= 7 else BAD)
     ax.set_title(t, loc="left", fontsize=12.5, fontweight="bold"); ax.set_xlim(2.7, 5.02); ax.set_ylim(-.6, 3.55); ax.set_yticks(range(4), list(reversed(IF))); ax.tick_params(length=0); ax.xaxis.set_major_formatter(lambda v, _: f"{v:.1f}%"); ax.grid(axis="x", color=GRID, lw=.7); ax.set_axisbelow(True); ax.spines["left"].set_visible(False)
     ax.text(4.2, 3.42, "reference 4.20%", color=OK, fontsize=9, ha="center", bbox=dict(fc="white", ec="none", pad=1.5))
-fig.text(.01, .005, "Each dot is a distinct answer; area grows with the number of runs that gave it. Right: correct runs out of 10. West region, 2026-Q3.", fontsize=9.5, color=MUT)
-fig.tight_layout(rect=(0, .03, 1, 1)); fig.savefig(OUT / "measured-core-answers.png", dpi=170); plt.close(fig)
+fig.text(.01, .005, "Each dot is a distinct answer; area grows with the number of runs that gave it. Right: runs matching the contract, out of 10. Synthetic data. Not a product comparison.", fontsize=9.5, color=MUT)
+fig.tight_layout(rect=(0, .03, 1, 1)); fig.savefig(RES / "charts/core-answers.png", dpi=170); plt.close(fig)
 
 # Figure 2: benchmark outcomes
-L = {"A": "A  Fact summary only", "B": "B  SQL tool, no contract", "C": "C  Contract + verifier"}
+L = {"A": "A  Fact summary", "B": "B  SQL tool, definition not given", "C": "C  Contract + verifier"}
 fig, ax = plt.subplots(figsize=(10.5, 2.9))
 for y, c in enumerate("CBA"):
     x = 0; b = S["benchmark"][c]
-    for k, col, lab in (("correct", OK, "correct"), ("no_answer", WARN, "no answer or withheld"), ("wrong", BAD, "wrong")):
+    for k, col, lab in (("correct", "#0F6CBD", "matched the reference"), ("no_answer", "#c3ccd5", "no answer or withheld"), ("wrong", "#d9822b", "different from the reference")):
         n = b.get(k, 0); ax.barh(y, n, left=x, color=col, height=.58, edgecolor="white", linewidth=1.5, label=lab if y == 0 else None)
         if n >= 20: ax.text(x + n / 2, y, str(n), ha="center", va="center", color="white" if k != "no_answer" else INK, fontweight="bold")
-        elif n: ax.text(x + n + 4, y, f"{n} wrong, both withheld" if c == "C" else str(n), va="center", fontsize=9.5, color=MUT)
+        elif n: ax.text(x + n + 4, y, f"{n} different, both withheld" if c == "C" else str(n), va="center", fontsize=9.5, color=MUT)
         x += n
 ax.set_yticks(range(3), [L[c] for c in "CBA"]); ax.set_xlim(0, 640); ax.set_xticks([0, 100, 200, 300, 400, 500]); ax.tick_params(length=0); ax.spines["left"].set_visible(False); ax.set_xlabel("runs (100 questions × 5 repetitions)")
 ax.legend(ncol=3, frameon=False, loc="lower left", bbox_to_anchor=(0, 1), fontsize=10); fig.tight_layout(); fig.savefig(OUT / "measured-benchmark.png", dpi=170); plt.close(fig)
@@ -69,5 +70,5 @@ for y, (n, b, g) in enumerate(rows):
     for d, k, col, lab in ((.17, b, BAD, "before"), (-.17, g, OK, "after")):
         ax.plot([k["median_ms"] / 1000, k["p95_ms"] / 1000], [y + d] * 2, color=col, lw=3, alpha=.35, solid_capstyle="round"); ax.scatter(k["median_ms"] / 1000, y + d, color=col, s=55, zorder=3, label=lab if y == 0 else None); ax.scatter(k["p95_ms"] / 1000, y + d, color=col, s=22, zorder=3)
         ax.text(k["p95_ms"] / 1000 + 1.5, y + d, f"{k['median_ms'] / 1000:.0f} s median, {k['p95_ms'] / 1000:.0f} s P95", va="center", fontsize=9, color=MUT)
-ax.set_yticks(range(4), [r[0] for r in rows]); ax.set_xlabel("seconds per question"); ax.set_xlim(0, 150); ax.tick_params(length=0); ax.grid(axis="x", color=GRID, lw=.7); ax.spines["left"].set_visible(False); ax.legend(frameon=False, ncol=2, loc="lower left", bbox_to_anchor=(0, 1)); fig.tight_layout(); fig.savefig(OUT / "measured-latency.png", dpi=170)
+ax.set_yticks(range(4), [r[0] for r in rows]); ax.set_xlabel("seconds per question"); ax.set_xlim(0, 150); ax.tick_params(length=0); ax.grid(axis="x", color=GRID, lw=.7); ax.spines["left"].set_visible(False); ax.legend(frameon=False, ncol=2, loc="lower left", bbox_to_anchor=(0, 1)); fig.tight_layout(); fig.savefig(RES / "charts/latency.png", dpi=170)
 

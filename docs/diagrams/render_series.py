@@ -1,4 +1,4 @@
-"""Cover banner and 3-act architecture diagram, in the visual style of the Databricks-Blogs series."""
+"""Cover banner and 3-act architecture diagram."""
 import base64
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -8,28 +8,25 @@ esc = lambda s: s.replace("&", "&amp;").replace("<", "&lt;")
 img = lambda n, x, y, s: f'<image href="{uri(n)}" x="{x}" y="{y}" width="{s}" height="{s}"/>'
 
 # --- cover -------------------------------------------------------------------------------------
-o = [(D / "_series_banner_shell.svg.txt").read_text(encoding="utf-8-sig")]
-o.append("""<text x="96" y="174" class="f h1">Proof-Carrying <tspan class="h1-accent">Analytics</tspan></text>
-<text x="96" y="230" class="f subtitle">Verifiable and Consistent AI Answers Across Azure Databricks and Microsoft Fabric</text>""")
-x = 96
-for n, (t, c, w) in enumerate((("1/3  Define the Metric", "#FF3621", 226), ("2/3  Execute Everywhere", "#2DD4BF", 246), ("3/3  Verify the Answer", "#818CF8", 230))):
-    o.append(f'<rect x="{x}" y="266" width="{w}" height="38" rx="19" fill="#0F172A" fill-opacity=".88" stroke="{c}" stroke-width="1.5" stroke-opacity=".85"/><circle cx="{x+22}" cy="285" r="5" fill="{c}"/><text x="{x+36}" y="290" class="f badge-txt" xml:space="preserve">{t}</text>')
-    x += w
-    if n < 2: o.append(f'<text x="{x+15}" y="290" class="f badge-txt">&#8594;</text>'); x += 38
-o.append('<line x1="96" y1="344" x2="1504" y2="344" stroke="#334155" stroke-opacity=".6"/>')
-CARDS = [("databricks", "Databricks Genie", "AI AGENT", "4.50%", "#FF3621", "#FF7A6B"), ("data-agent", "Fabric Data Agent", "AI AGENT", "3.90%", "#14B8A6", "#5EEAD4"), ("power-bi", "Power BI", "SEMANTIC MODEL", "4.66%", "#EAB308", "#FDE047"), ("azure-openai", "Custom AI Agent", "AZURE OPENAI", "3.58%", "#0EA5E9", "#7DD3FC")]
-for i, (ic, nm, role, before, c, lc) in enumerate(CARDS):
-    o.append(f'''<g transform="translate({96+296*i},396)" filter="url(#cardShadow)"><rect width="224" height="386" rx="20" fill="url(#cardGlass)" stroke="{c}" stroke-width="1.8" stroke-opacity=".8"/><rect width="224" height="6" rx="3" fill="{c}"/>
-<rect x="56" y="36" width="112" height="112" rx="26" fill="url(#iconWell)"/>{img(ic, 76, 56, 72)}
-<text x="112" y="188" text-anchor="middle" class="f card-name">{nm}</text><text x="112" y="213" text-anchor="middle" class="f card-role">{role}</text><line x1="28" y1="236" x2="196" y2="236" stroke="#334155"/>
-<text x="28" y="272" class="f card-tag">Before</text><text x="196" y="273" text-anchor="end" class="f" style="font-size:21px;font-weight:700;fill:#94A3B8">{before}</text><line x1="{196-64}" y1="266" x2="198" y2="266" stroke="#FF3621" stroke-width="2.4"/>
-<text x="28" y="330" class="f card-tag">After</text><text x="196" y="333" text-anchor="end" class="f" style="font-size:29px;font-weight:700;fill:#F8FAFC">4.20%</text></g>''')
-o.append('''<g transform="translate(1280,396)" filter="url(#cardShadow)"><rect width="224" height="386" rx="20" fill="url(#cardGlass)" stroke="#22C55E" stroke-width="2.4"/><rect width="224" height="6" rx="3" fill="#22C55E"/>
-<circle cx="112" cy="92" r="50" fill="#22C55E" fill-opacity=".16" stroke="#22C55E" stroke-width="3"/><path d="M88 93 L105 110 L138 75" fill="none" stroke="#4ADE80" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="112" y="188" text-anchor="middle" class="f" style="font-size:34px;font-weight:700;fill:#F8FAFC">4.20%</text><text x="112" y="213" text-anchor="middle" class="f card-role" style="fill:#4ADE80">VERIFIED</text><line x1="28" y1="236" x2="196" y2="236" stroke="#334155"/>
-<text x="112" y="272" text-anchor="middle" class="f card-tag">4,200 of 100,000 customers</text><text x="112" y="302" text-anchor="middle" class="f card-tag">Independent recalculation</text><text x="112" y="332" text-anchor="middle" class="f card-tag">Signed evidence record</text></g>
-<line x1="1216" y1="589" x2="1268" y2="589" stroke="#4ADE80" stroke-width="3" marker-end="url(#g)"/><defs><marker id="g" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="6.5" markerHeight="6.5"><path d="M1 1.5 L10 6 L1 10.5 z" fill="#4ADE80"/></marker></defs>
-<text x="800" y="844" text-anchor="middle" class="f" style="font-size:16px;font-weight:500;fill:#94A3B8">One question. Multiple AI agents. One governed business definition. One independently verified answer.</text></svg>''')
+C = lambda x, y, t, sz, w=400, c="#242424", a="start": f'<text x="{x}" y="{y}" font-size="{sz}" font-weight="{w}" fill="{c}" text-anchor="{a}">{esc(t)}</text>'
+o = ["""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="'Segoe UI',sans-serif" role="img" aria-label="Proof-Carrying Analytics: verifiable and consistent AI answers across Azure Databricks and Microsoft Fabric. Define, execute, verify.">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EAF3FB"/></linearGradient>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="116%"><feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#0B3A5E" flood-opacity=".10"/></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0078D4"/></marker></defs>
+<rect width="1600" height="900" fill="url(#bg)"/><rect width="1600" height="8" fill="#0078D4"/>"""]
+o += [C(96, 158, "Proof-Carrying Analytics", 74, 700, "#0B2A42"), C(98, 214, "Verifiable and consistent AI answers across Azure Databricks and Microsoft Fabric", 30, 400, "#42566A")]
+COLS = [(96, 416, "Define", "One governed business definition", "#C43E1C"), (582, 436, "Execute", "Every agent uses the same metric", "#0F6CBD"), (1088, 416, "Verify", "An independent check before publishing", "#107C41")]
+for x, w, h, sub, c in COLS:
+    o.append(f'<rect x="{x}" y="290" width="{w}" height="440" rx="14" fill="#fff" stroke="#D5E0EA" filter="url(#sh)"/>' + C(x + 32, 350, h, 36, 700, c) + C(x + 32, 385, sub, 19.5, 400, "#42566A") + f'<line x1="{x+32}" y1="412" x2="{x+w-32}" y2="412" stroke="#E3EAF1"/>')
+for x in (520, 1026): o.append(f'<line x1="{x}" y1="510" x2="{x+50}" y2="510" stroke="#0078D4" stroke-width="4" marker-end="url(#ar)"/>')
+for k, (ic, t, u) in enumerate((("databricks", "Azure Databricks", "Unity Catalog metric view"), ("fabric", "Microsoft Fabric", "Direct Lake semantic model"), ("onelake", "OneLake", "Shared data, no copy"))):
+    y = 440 + 94 * k; o.append(img(ic, 128, y, 54) + C(204, y + 24, t, 22, 600) + C(204, y + 50, u, 18, 400, "#52667A"))
+for k, (ic, t) in enumerate((("databricks", "Databricks Genie"), ("data-agent", "Fabric Data Agent"), ("power-bi", "Power BI"), ("azure-openai", "Custom AI agent"))):
+    cx, y = 692 + 216 * (k % 2), 446 + 142 * (k // 2); o.append(img(ic, cx - 32, y, 64) + C(cx, y + 96, t, 19.5, 600, "#242424", "middle"))
+for k, t in enumerate(("Recalculate independently", "Compare the actual records", "Keep signed evidence")):
+    y = 462 + 60 * k; o.append(f'<circle cx="1134" cy="{y}" r="15" fill="#107C41"/><path d="M1127 {y} l5 6 l10 -12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' + C(1164, y + 7, t, 21, 600))
+o.append('<rect x="1120" y="642" width="352" height="54" rx="8" fill="#EDF7F0"/>' + C(1296, 676, "Publish, qualify or withhold", 20, 600, "#0B5A2F", "middle"))
+o.append(C(800, 812, "One question. Multiple AI agents. One governed definition. One independently verified answer.", 25, 600, "#0B2A42", "middle") + "</svg>")
 (D / "blog-cover-banner.svg").write_text("\n".join(o), encoding="utf-8")
 
 # --- architecture ------------------------------------------------------------------------------
@@ -66,7 +63,7 @@ down(616, "Counts, Rates, Customer-ID Digests, Release", "#3730C4", "v")
 act(666, 258, "ACT 3 : VERIFY (3/3)", 140, "#0078D4", "Recalculate, Compare, Then Publish or Withhold", "Agreement between tools is not proof")
 card(56, 716, 340, 194, "#3730C4", None, "Independent Calculation", "Two separate methods", ["Fabric T-SQL over the raw tables", "Python replay of raw event history", "Neither reads the governed cohort"], "x", [("fabric", "T-SQL"), ("onelake", "Raw tables")])
 card(470, 716, 340, 194, "#0078D4", None, "Nine Deterministic Checks", "No AI model takes part in the decision", ["Permission, definition, period, release", "Arithmetic, customers, cross-engine", "Unsupported causes are removed"], "No voting • No substitution")
-card(884, 716, 340, 194, "#107C10", None, "Signed Evidence Record", "Publish, qualify or withhold", ["Question, contract, versions, queries", "SHA-256 digest, ES256 signature", "Replayable while data is retained"], "4.20% VERIFIED • Cause: not established")
+card(884, 716, 340, 194, "#107C10", None, "Signed Evidence Record", "Publish, qualify or withhold", ["Question, contract, versions, queries", "SHA-256 digest, ES256 signature", "Replayable while data is retained"], "Rate and cause judged separately")
 link(401, 816, 64, "Compare", "#3730C4", "v"); link(815, 816, 64, "Sign", "#0078D4", "b")
 a.append('<rect x="36" y="942" width="1208" height="44" rx="6" fill="#F3F2F1" stroke="#E1DFDD"/>' + img("entra-managed-identity", 50, 952, 24) + f'<text x="86" y="969" font-size="13" fill="#323130"><tspan font-weight="600">Governance plane:</tspan> Microsoft Entra ID • Unity Catalog privileges • Fabric workspace roles • The controlled endpoint checks permission before any query</text></svg>')
 (D / "3-act-architecture-diagram.svg").write_text("\n".join(a), encoding="utf-8")
