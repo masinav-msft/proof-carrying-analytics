@@ -10,18 +10,18 @@ A hands-on lab that gives Databricks Genie, a Fabric data agent, Power BI and a 
 
 ## Example results
 
-These numbers show the effect of a shared definition on synthetic data. They are **not** a product comparison: the "before" set-up deliberately leaves out the definition and the guidance that both vendors recommend.
+These numbers show the effect of a shared definition on synthetic data. They are **not** a product comparison: the "before" setup deliberately leaves out the definition and the guidance that both vendors recommend.
 
 | Example question, 10 runs per interface | Definition not provided | Definition applied |
 |---|---:|---:|
-| Databricks Genie | 0/10 matched the contract | 10/10 |
+| Databricks Genie | 0/10 rates matched the contract | 10/10 |
 | Fabric Data Agent | 0/10 | 7/10, then 10/10 after one added instruction |
 | Power BI semantic model | 0/10 | 10/10 |
 | Custom AI agent | 0/10 | 10/10 |
 
 The other three "applied" answers were correct by plan but left out the regional total. Charts per interface are in [results/charts/](results/charts). Timings there come from one small shared warehouse with parallel load, so do not read them as product performance.
 
-In a wider test of the custom agent (100 questions, 1,500 runs), 94% of runs matched the reference with the contract and verifier, and 6% matched with SQL access but no definition.
+In a wider test of a simpler test agent (100 questions, 1,500 runs), 94% of runs matched the reference with the contract and verifier, and 6% matched with SQL access but no definition.
 
 All data is synthetic.
 
@@ -64,6 +64,8 @@ Repeat the experiments:
 
 ```powershell
 python bench/run_core.py core 10
+python bench/run_core.py fabric_baseline_v2 10   # analyze.py reads these two Fabric files,
+python bench/run_core.py fabric_v2 10            # so refresh them too
 python bench/run_core.py paraphrase 20
 python bench/run_personas.py          # creates two temporary service principals, then deletes them
 python bench/run_failure_modes.py
@@ -72,7 +74,7 @@ python bench/analyze.py
 python bench/sanitize.py              # remove tenant identifiers before you commit
 ```
 
-`run_personas.py` needs permission to create app registrations.
+`run_personas.py` needs permission to create and delete Entra app registrations, Databricks workspace admin rights, permission to manage the SQL warehouse, and the right to grant access in Unity Catalog.
 
 ## What is where
 
@@ -86,6 +88,8 @@ python bench/sanitize.py              # remove tenant identifiers before you com
 | [bench/](bench) | Experiments, scoring and charts |
 | [results/](results) | Raw run logs, evidence records and the summary. Tenant identifiers removed |
 | [tests/](tests) | Hand-checked histories, property tests and verifier decisions |
+
+After the results were saved, we tightened the verifier: `VERIFIED` now also requires matching customer-ID digests, not only matching counts. The saved signed records with engine results still pass under the new rule, except `evidence_r0.json`, which was created without digests and would now be `PARTIALLY VERIFIED`. The full fault suite, which needs an active Fabric capacity, has not been rerun since that change.
 
 Two result files hold superseded runs on purpose. `core_runs.jsonl` includes the first Fabric baseline, whose source tree was misconfigured. `fabric_baseline_v2_runs.jsonl` replaces it. Records also keep `extracted_v1`, the first automatic reading of each answer, before the scoring prompt was corrected.
 

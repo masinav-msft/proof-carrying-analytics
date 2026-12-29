@@ -19,7 +19,7 @@ Our [first post in this series](https://github.com/masinav-msft/Databricks-Blogs
 > **One question. Multiple AI agents. One governed business definition. One independently verified numerical answer.**
 
 > **Please read this first: everything here is an example.**
-> Contoso Telecom is a fictional company, and all customers, events and figures are synthetic. We built a lab to demonstrate a pattern. It is not a benchmark or a comparison of Databricks and Microsoft products. The "before" set-up deliberately leaves out the guidance that both vendors recommend, so that the effect of adding it is visible. Your results will differ.
+> Contoso Telecom is a fictional company, and all customers, events and figures are synthetic. We built a lab to demonstrate a pattern. It is not a benchmark or a comparison of Databricks and Microsoft products. The "before" setup deliberately leaves out the guidance that both vendors recommend, so that the effect of adding it is visible. Your results will differ.
 
 ### What You Will Find Here
 
@@ -46,9 +46,9 @@ Picture a leadership meeting at our fictional company, **Contoso Telecom**. Some
 
 Several people look it up, each in the tool they know best. They come back with different numbers, and the rest of the meeting is about whose number to use.
 
-In this example, Contoso's data engineers work in Azure Databricks, and its business teams use Microsoft Fabric and Power BI. Both groups have AI agents, and both answer questions about churn. It is a sensible set-up, as long as everyone means the same thing by "churn".
+In this example, Contoso's data engineers work in Azure Databricks, and its business teams use Microsoft Fabric and Power BI. Both groups have AI agents, and both answer questions about churn. It is a sensible setup, as long as everyone means the same thing by "churn".
 
-Churn makes a good example because it sounds simple and is not. Our synthetic data includes situations that real churn data often has:
+*Churn rate* is the share of customers who leave during a period. It makes a good example because it sounds simple and is not. Our synthetic data includes situations that real churn data often has:
 
 - customers with two lines who cancel only one
 - customers who leave, come back and leave again
@@ -65,7 +65,7 @@ Each one needs a decision. If nobody writes the decision down, every tool has to
 
 ## The Issue: A Missing Definition, Not a Broken Model
 
-To see the effect of a missing definition, we first gave the agents only raw tables, with no business rules. Neither vendor recommends this set-up. We used it as a starting point.
+To see the effect of a missing definition, we first gave the agents only raw tables, with no business rules. Neither vendor recommends this setup. We used it as a starting point.
 
 ![Example: Databricks Genie answering from raw tables](./docs/images/genie-baseline.png)
 
@@ -83,7 +83,7 @@ The Fabric Data Agent found the same churned customers and divided by everyone e
 
 ### Worked Example: How Assumptions Change the Number
 
-Every rate below is calculated correctly from the same synthetic data. Only the definition changes.
+Every rate below comes from the same synthetic scenario. In each row, only the definition or the data release changes.
 
 | Example definition | Churned | Customers | Rate |
 |---|---:|---:|---:|
@@ -91,8 +91,8 @@ Every rate below is calculated correctly from the same synthetic data. Only the 
 | Late-arriving cancellations not yet loaded | 4,100 | 100,000 | 4.10% |
 | Divide by customers at quarter *end* | 4,200 | 96,552 | 4.35% |
 | Count customers who joined and left in the quarter | 4,500 | 100,000 | 4.50% |
-| Count duplicate events | 4,619 | 100,000 | 4.62% |
-| Count any cancelled line as churn | 5,597 | 100,000 | 5.60% |
+| Count every churn event, including duplicates and joiners | 4,619 | 100,000 | 4.62% |
+| Count any subscription that ended, including renewals | 5,597 | 100,000 | 5.60% |
 | Use fiscal Q3 instead of calendar Q3 | 3,652 | 98,650 | 3.70% |
 | Use the region at the time the customer left | 4,200 | 100,000 | **4.20%** |
 
@@ -209,7 +209,7 @@ We also wrote 15 small customer histories with the expected answer for each. For
 
 #### Step 3: Share the Data Without Copying It (Data Engineer)
 
-Databricks writes the Delta files once. Fabric reads them through a [mirrored Azure Databricks Unity Catalog](https://learn.microsoft.com/en-us/fabric/mirroring/azure-databricks) item, which mirrors the metadata and leaves the data where it is.
+Databricks writes the Delta files once. Fabric reads them through a [mirrored Azure Databricks Unity Catalog](https://learn.microsoft.com/en-us/fabric/mirroring/azure-databricks) item, which mirrors the metadata and leaves the data where it is. Changes can take [from a few seconds to several minutes](https://learn.microsoft.com/en-us/fabric/mirroring/azure-databricks) to appear in Fabric.
 
 ![Example: mirrored Unity Catalog in Fabric](./docs/images/fabric-mirror.png)
 
@@ -223,7 +223,7 @@ On the Databricks side, the definition becomes a Unity Catalog [metric view](htt
 
 > **Plan for this:** mirroring [does not support views, or tables with row-level or column-level security policies](https://learn.microsoft.com/en-us/fabric/mirroring/azure-databricks-limitations). Unity Catalog permissions [are not carried over to Fabric](https://learn.microsoft.com/en-us/fabric/mirroring/azure-databricks-security) either, so access must be set up again there.
 
-For that reason we store the governed cohort as a *table*, with one row per eligible customer per quarter, which both platforms can read. In Fabric, a Direct Lake model implements the same contract in DAX:
+For that reason we store the governed *cohort* (the group of customers being measured) as a table, with one row per eligible customer per quarter, which both platforms can read. In Fabric, a Direct Lake model implements the same contract in DAX:
 
 ```dax
 Eligible Customers  = DISTINCTCOUNT ( Cohort[Customer Id] )
@@ -291,14 +291,14 @@ The endpoint runs nine checks before it answers:
 | Authorization | May this person see this region? |
 | Semantics | Is this the approved metric and version? |
 | Period | Did every engine use the requested quarter? |
-| Snapshot | Did every engine read the approved data release? |
+| Snapshot | Does every engine report the approved data release? |
 | Arithmetic | Does the rate equal churned divided by eligible? |
 | Population | Do the eligible customers match the reference? |
 | Churners | Do the churned customers match the reference? |
 | Reference | Did both of those checks pass? |
 | Cross-engine | Do at least two independent calculations agree? |
 
-No AI model takes part in the decision. The verifier does not take a majority vote, and it does not replace a number that fails.
+A figure is marked `VERIFIED` only if the customers match as well as the counts. If a system cannot be reached, the answer is withheld. No AI model takes part in the decision. The verifier does not take a majority vote, and it does not replace a number that fails.
 
 #### Step 3: Treat "Why" as a Separate Claim
 
@@ -318,7 +318,7 @@ It would be easy to write "churn rose because of network incidents", since they 
 
 *Example evidence record from our lab, with synthetic data.*
 
-The endpoint writes a signed record for each verified figure: the question, definition, data release, queries and checks. If someone edits the record later, the signature no longer validates. A signature shows who signed and that nothing has changed since. It does not show that the source data was right.
+The endpoint produces a signed record for each figure it checks: the question, definition, data release, queries and checks. If someone edits the record later, the signature no longer validates. A signature shows who signed and that nothing has changed since. It does not show that the source data was right.
 
 The same evidence helps explain why two answers differ:
 
@@ -339,24 +339,26 @@ The same evidence helps explain why two answers differ:
 
 We asked the example question ten times through each of the four interfaces, 40 runs in total. For Power BI, that means the equivalent DAX query.
 
-| Set-up | Runs that matched the contract |
+| Setup | Runs whose rate matched the contract |
 |---|---:|
 | Before: definition not provided | 0 of 40 |
 | After: shared definition applied | 37 of 40 |
 
-The first row is what you would expect. The interfaces were unlikely to match a definition they had never been given. In the second row, the other three answers were correct by plan but left out the regional total. We added one instruction asking for the total first, and reran that agent ten more times. All ten matched.
+A match means that the stated Q3 rate for the West was within 0.01 percentage points of the reference. We did not score the rest of each answer.
 
-### A Wider Test of the Custom Agent
+The first row is what you would expect. The interfaces were unlikely to match a definition they had never been given. In the second row, the other three answers were correct by plan but left out the regional total. We added one instruction asking for the total first, and rereran that agent ten more times. All ten rates matched.
 
-We then asked our custom agent 100 different questions, five times each, in three set-ups with the same model:
+### A Wider Test of the Pattern
+
+We then built a simpler test agent and asked it 100 different questions, five times each, in three setups with the same model:
 
 - **A:** a short summary of two of the eight quarters, and no tools
 - **B:** SQL access to the raw tables, without the definition
-- **C:** the governed metric only, with verification
+- **C:** the governed metric only, with each Databricks result checked against the Fabric T-SQL calculation
 
 ![Example results of the wider test](./docs/diagrams/measured-benchmark.png)
 
-*Example results: 1,500 runs of our own custom agent with GPT-4.1 mini on synthetic data. Genie, the Fabric Data Agent and Power BI are not part of this test.*
+*Example results: 1,500 runs of our own test agent with GPT-4.1 mini on synthetic data. It is not the full endpoint described above, and Genie, the Fabric Data Agent and Power BI are not part of this test. The Python reference was used only to score the answers.*
 
 | | A: summary | B: SQL, definition not given | C: contract and verifier |
 |---|---:|---:|---:|
@@ -366,9 +368,9 @@ We then asked our custom agent 100 different questions, five times each, in thre
 
 *Percentages are rounded.*
 
-These set-ups are not equal by design. A had no data for most quarters, and usually said so. B was never told the definition, so most of its differences are different assumptions, not faulty SQL. The useful comparison is what changes when the definition is added.
+These setups are not equal by design. A had no data for most quarters, and usually said so. B was never told the definition, so it had to choose its own. For questions that asked for a rate, 119 of its 140 different answers were within one percentage point of the reference: plausible numbers, which makes them hard to spot. We did not work out how many differences came from another definition and how many from a query mistake. The useful comparison is what changes when the definition is added.
 
-C was not perfect. It declined 28 questions that it could have answered, mostly because our tool description did not mention that it also returns customer counts. That was our omission.
+C was not perfect. It declined 28 questions that it could have answered. Of those, 25 asked how many customers were active. Our tool returns that count, but its description did not say so, which is the likely reason. That was our omission.
 
 ### Testing the Checks
 
@@ -399,6 +401,7 @@ The [lab guide](https://github.com/masinav-msft/proof-carrying-analytics/blob/ma
 
 - **It cannot detect wrong source data.** If an event was never recorded, every calculation misses it.
 - **Our independence was limited.** One person played every persona in this lab. In production, different people should own the definition and the reference calculation.
+- **The release check relies on labels.** Each engine reports a release ID, and we compare those. We record the Delta versions but do not force every query to read them, so data that changes between releases needs extra care.
 - **It covers only its own output.** It does not govern answers given in a separate Genie, Fabric or Power BI session.
 - **The wording check is simple.** It looks for phrases and percentages, and can miss a carefully worded claim.
 - **It is one metric on synthetic data.** Test the pattern on your own metrics before relying on it.

@@ -58,14 +58,27 @@ def test_region_is_taken_at_quarter_start():
 
 REQ = Request(question="q", region="Western", quarter="2026-Q3")
 REF = {"eligible": 100000, "churned": 4200, "eligible_digest": "e", "churned_digest": "c"}
-def ob(n=4200, m=100000, lin="governed_snapshot", **k): return Observation(engine=k.pop("engine", lin), lineage=lin, eligible=m, churned=n, rate=k.pop("rate", n / m if m else None), release_id=k.pop("release_id", "R1"), quarter=k.pop("quarter", "2026-Q3"), **k)
+def ob(n=4200, m=100000, lin="governed_snapshot", **k):
+    k = {"eligible_digest": "e", "churned_digest": "c", **k}
+    return Observation(engine=k.pop("engine", lin), lineage=lin, eligible=m, churned=n, rate=k.pop("rate", n / m if m else None), release_id=k.pop("release_id", "R1"), quarter=k.pop("quarter", "2026-Q3"), **k)
 S = Status
 @pytest.mark.parametrize("name,obs,ref,want", [
     ("clean", [ob(), ob(lin="raw")], REF, S.VERIFIED), ("wrong denominator", [ob(m=96552)], REF, S.INCONSISTENT), ("stale", [ob(4100, release_id="R0")], REF, S.INCONSISTENT),
     ("wrong quarter", [ob(quarter="2026-Q1")], REF, S.INCONSISTENT), ("bad arithmetic", [ob(rate=.046)], REF, S.INCONSISTENT), ("majority is not proof", [ob(4500), ob(4500, lin="b"), ob(lin="c")], REF, S.INCONSISTENT),
     ("shared error caught by reference", [ob(4500), ob(4500, lin="b")], REF, S.INCONSISTENT), ("one lineage, no reference", [ob(), ob()], None, S.INSUFFICIENT), ("same count, other customers", [ob(churned_digest="x")], REF, S.INCONSISTENT),
-    ("version gone", [Observation(engine="x", lineage="x", error="DELTA_VERSION_NOT_FOUND")], REF, S.NOT_REPRODUCIBLE), ("nothing ran", [], REF, S.INSUFFICIENT), ("one engine down", [ob(), Observation(engine="x", lineage="x", error="timeout")], REF, S.PARTIAL)], ids=lambda x: x if isinstance(x, str) else "")
+    ("version gone", [Observation(engine="x", lineage="x", error="DELTA_VERSION_NOT_FOUND")], REF, S.NOT_REPRODUCIBLE), ("nothing ran", [], REF, S.INSUFFICIENT),
+    ("counts only, reference", [ob(eligible_digest=None, churned_digest=None)], REF, S.PARTIAL),
+    ("counts only, two lineages", [ob(), ob(lin="raw", eligible_digest=None, churned_digest=None)], None, S.PARTIAL),
+    ("two lineages, other customers", [ob(), ob(lin="raw", churned_digest="x")], None, S.INCONSISTENT), ("two lineages, same customers", [ob(), ob(lin="raw")], None, S.VERIFIED), ("one engine down", [ob(), Observation(engine="x", lineage="x", error="timeout")], REF, S.PARTIAL)], ids=lambda x: x if isinstance(x, str) else "")
 def test_decisions(name, obs, ref, want): assert verify(REQ, obs, ref, "R1").status == want
+
+
+def test_connection_failure_becomes_a_withheld_result(monkeypatch):
+    from pca import engines
+    def down(*a, **k): raise ConnectionError("server-name-that-must-not-leak")
+    monkeypatch.setattr(engines, "tsql", down); monkeypatch.setitem(engines.CFG, "sql_endpoint_server", "x")
+    o = engines.fabric_sql("West", "2026-Q3")
+    assert "ConnectionError" in o.error and "leak" not in o.error and verify(REQ, [o], REF, "R1").status == S.INSUFFICIENT
 
 
 def test_empty_cohort_is_undefined_not_zero():

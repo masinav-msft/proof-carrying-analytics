@@ -52,7 +52,10 @@ def answer(question, persona="multi_region_analyst", auth=None):
     it = json.loads(m["content"]); region, q = C.region(it.get("region") or ""), C.quarter(it.get("quarter") or "")
     if it.get("clarify") or not region or not q or it.get("calendar") == "fiscal":
         return {"status": Status.INSUFFICIENT.value, "answer": it.get("clarify") or "Contract v1.0 covers UTC calendar quarters only. Please name a region and a calendar quarter.", "intent": it, "evidence": [], "ms": int((time.time() - t0) * 1000), "tokens": usage}
-    rel = E.current_release(); ref, rh = E.reference(rel["release_id"])
+    try:
+        rel = E.current_release(); ref, rh = E.reference(rel["release_id"])
+    except Exception as ex:
+        return {"status": Status.INSUFFICIENT.value, "answer": f"The answer is withheld because the approved release could not be read ({type(ex).__name__}).", "intent": it, "evidence": [], "ms": int((time.time() - t0) * 1000), "tokens": usage}
     qs = [q] + ([p] if (p := C.quarter(it.get("compare_to") or "")) and p != q else [])
     if it.get("asks_why") and len(qs) == 1:
         y, n = int(q[:4]), int(q[-1]); qs.append(f"{y - (n == 1)}-Q{4 if n == 1 else n - 1}")

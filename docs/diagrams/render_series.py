@@ -65,7 +65,7 @@ card(56, 716, 340, 194, "#3730C4", None, "Independent Calculation", "Two separat
 card(470, 716, 340, 194, "#0078D4", None, "Nine Deterministic Checks", "No AI model takes part in the decision", ["Permission, definition, period, release", "Arithmetic, customers, cross-engine", "Unsupported causes are removed"], "No voting • No substitution")
 card(884, 716, 340, 194, "#107C10", None, "Signed Evidence Record", "Publish, qualify or withhold", ["Question, contract, versions, queries", "SHA-256 digest, ES256 signature", "Replayable while data is retained"], "Rate and cause judged separately")
 link(401, 816, 64, "Compare", "#3730C4", "v"); link(815, 816, 64, "Sign", "#0078D4", "b")
-a.append('<rect x="36" y="942" width="1208" height="44" rx="6" fill="#F3F2F1" stroke="#E1DFDD"/>' + img("entra-managed-identity", 50, 952, 24) + f'<text x="86" y="969" font-size="13" fill="#323130"><tspan font-weight="600">Governance plane:</tspan> Microsoft Entra ID • Unity Catalog privileges • Fabric workspace roles • The controlled endpoint checks permission before any query</text></svg>')
+a.append('<rect x="36" y="942" width="1208" height="44" rx="6" fill="#F3F2F1" stroke="#E1DFDD"/>' + img("entra-managed-identity", 50, 952, 24) + f'<text x="86" y="969" font-size="13" fill="#323130"><tspan font-weight="600">Governance plane:</tspan> Microsoft Entra ID • Unity Catalog privileges • Fabric workspace roles • The controlled endpoint checks permission before querying customer data</text></svg>')
 (D / "3-act-architecture-diagram.svg").write_text("\n".join(a), encoding="utf-8")
 with sync_playwright() as p:
     b = p.chromium.launch()

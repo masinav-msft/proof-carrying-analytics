@@ -1,5 +1,5 @@
 """Deterministic execution layer: one bounded, parameterised, read-only query per engine."""
-import json
+import json, re
 from functools import lru_cache
 from .models import ROOT, Contract, Observation, sha
 from .platforms import CFG, PlatformError, dax, dbsql, tsql
@@ -24,7 +24,9 @@ def _obs(engine, q, quarter, fn, lineage=None):
                            churned_digest=x.get("churned_digest"), eligible_digest=x.get("eligible_digest"), query_hash=sha(q),
                            execution_ref=str(r.get("statement_id") or r.get("request_id") or "") or None, ms=r["ms"])
     except PlatformError as ex:
-        return Observation(engine=engine, lineage=lineage or C.lineage(engine), quarter=quarter, query_hash=sha(q), error=str(ex)[:300])
+        return Observation(engine=engine, lineage=lineage or C.lineage(engine), quarter=quarter, query_hash=sha(q), error=re.sub(r"https?://\S+", "<url>", str(ex))[:160])
+    except Exception as ex:      # driver, network or sign-in failure: report the type only, and let the verifier withhold
+        return Observation(engine=engine, lineage=lineage or C.lineage(engine), quarter=quarter, query_hash=sha(q), error=f"execution failed ({type(ex).__name__})")
 
 
 def databricks(region, quarter, tok=None):

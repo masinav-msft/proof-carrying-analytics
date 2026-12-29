@@ -54,7 +54,8 @@ def verify(req: Request, obs: list[Observation], reference: dict | None, current
         cmp("churners", "churned", "churned_digest", "churned customers")
         ck["reference"] = PASS if ck["population"] == ck["churners"] == PASS else FAIL
 
-    same = len({(o.eligible, o.churned, o.churned_digest or live[0].churned_digest) for o in live}) == 1
+    one = lambda k: len({getattr(o, k) for o in live if getattr(o, k)}) <= 1
+    same = len({(o.eligible, o.churned) for o in live}) == 1 and one("churned_digest") and one("eligible_digest")
     lineages = {o.lineage for o in live}
     if not same:
         fail("cross_engine", "Engines disagree: " + "; ".join(f"{o.engine} {o.churned:,}/{o.eligible:,}" for o in live) + ".")
@@ -67,8 +68,14 @@ def verify(req: Request, obs: list[Observation], reference: dict | None, current
     if FAIL in ck.values():
         return Verdict(status=Status.INCONSISTENT, checks=ck, reasons=why)
     val = dict(eligible=o.eligible, churned=o.churned, percent=None if o.rate is None else round(o.rate * 100, 6))
+    # Equal counts can hide different customers, so VERIFIED also needs matching ID digests:
+    # one engine against the reference, or two lineages against each other. An empty cohort has no members.
+    listed = {o.lineage for o in live if o.eligible_digest and o.churned_digest}
+    members = o.eligible == 0 or (ck["reference"] == PASS and bool(listed)) or (ck["cross_engine"] == PASS and len(listed) >= 2)
     if ck["reference"] == PASS or ck["cross_engine"] == PASS:
-        return Verdict(status=Status.PARTIAL if failed else Status.VERIFIED, checks=ck, reasons=why, **val)
+        if not members:
+            why.append("Counts agree, but customer membership was not compared.")
+        return Verdict(status=Status.VERIFIED if members and not failed else Status.PARTIAL, checks=ck, reasons=why, **val)
     return Verdict(status=Status.INSUFFICIENT, checks=ck, reasons=why)
 
 
